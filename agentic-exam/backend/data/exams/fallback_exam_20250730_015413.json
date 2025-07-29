@@ -1,0 +1,87 @@
+[
+  {
+    "id": "q1",
+    "text": "What is the primary function of an operating system?",
+    "type": "Multiple Choice",
+    "difficulty": "Easy",
+    "answer": "To manage hardware and software resources",
+    "marks": 2,
+    "options": [
+      "To manage hardware and software resources",
+      "To compile programs",
+      "To create databases",
+      "To design user interfaces"
+    ],
+    "metadata": {
+      "explanation": "The primary function of an operating system is to manage and coordinate hardware and software resources.",
+      "display_order": 5,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "q2",
+    "text": "Explain the difference between a process and a thread in computer science.",
+    "type": "Short Answer",
+    "difficulty": "Medium",
+    "answer": "A process is an independent program in execution with its own memory space, while a thread is a lightweight sub-process that shares memory with other threads in the same process.",
+    "marks": 5,
+    "options": null,
+    "metadata": {
+      "explanation": "Processes provide isolation and security, while threads enable efficient concurrent execution within a process.",
+      "display_order": 2,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "q3",
+    "text": "What is the time complexity of binary search?",
+    "type": "Multiple Choice",
+    "difficulty": "Medium",
+    "answer": "O(log n)",
+    "marks": 3,
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(n\u00b2)",
+      "O(1)"
+    ],
+    "metadata": {
+      "explanation": "Binary search divides the search space in half with each comparison, resulting in logarithmic time complexity.",
+      "display_order": 4,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "q4",
+    "text": "What is encapsulation in object-oriented programming?",
+    "type": "Short Answer",
+    "difficulty": "Easy",
+    "answer": "Encapsulation is the bundling of data and methods that operate on that data within a single unit or class.",
+    "marks": 4,
+    "options": null,
+    "metadata": {
+      "explanation": "Encapsulation helps in data hiding and provides security by restricting direct access to object data.",
+      "display_order": 1,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "q5",
+    "text": "Which data structure follows LIFO principle?",
+    "type": "Multiple Choice",
+    "difficulty": "Easy",
+    "answer": "Stack",
+    "marks": 2,
+    "options": [
+      "Queue",
+      "Stack",
+      "Array",
+      "Linked List"
+    ],
+    "metadata": {
+      "explanation": "Stack follows Last In, First Out (LIFO) principle where the last element added is the first to be removed.",
+      "display_order": 3,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  }
+]

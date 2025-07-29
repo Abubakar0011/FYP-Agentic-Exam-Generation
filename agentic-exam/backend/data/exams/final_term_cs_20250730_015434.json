@@ -1,0 +1,95 @@
+{
+  "exam_info": {
+    "institution": "Agentic University",
+    "department": "Department of Computer Science",
+    "course_code": "CS101",
+    "course_title": "Computer Science",
+    "exam_type": "Midterm",
+    "semester": "Fall 2024",
+    "duration": 120,
+    "total_marks": 100,
+    "part_a_marks": 20,
+    "part_b_marks": 80,
+    "instructions": [
+      "Read all questions carefully before answering.",
+      "Answer all questions.",
+      "Time allowed: 2 hours",
+      "Show all working for calculation questions."
+    ],
+    "special_instructions": {
+      "part_a": "Choose the most appropriate answer for each question. Each question carries 2 marks.",
+      "part_b": "Answer any EIGHT questions. All questions carry equal marks (10 marks each)."
+    }
+  },
+  "generation_timestamp": "2025-07-30T01:54:34.749387",
+  "questions": [
+    {
+      "id": "q_c35f58",
+      "text": "What is the primary function of the mitochondria in a cell?\n",
+      "type": "Multiple Choice",
+      "difficulty": "Medium",
+      "marks": 5,
+      "part": "A",
+      "answer": "To generate energy for the cell",
+      "options": [
+        "To synthesize proteins",
+        "To store genetic information",
+        "To generate energy for the cell",
+        "To regulate cell growth and division"
+      ],
+      "metadata": {
+        "quality_score": 9.0,
+        "generation_timestamp": "2025-07-30T01:54:25.748344",
+        "selection_order": 1,
+        "balance_timestamp": "2025-07-30T01:54:34.742580",
+        "part": "A"
+      }
+    },
+    {
+      "id": "q_355340",
+      "text": "What is the difference between TCP and UDP protocols?",
+      "type": "Short Answer",
+      "difficulty": "Medium",
+      "marks": 10,
+      "part": "B",
+      "answer": "",
+      "options": null,
+      "metadata": {
+        "part": "B",
+        "topic": "General",
+        "selection_order": 2,
+        "balance_timestamp": "2025-07-30T01:54:34.742591"
+      }
+    },
+    {
+      "id": "q_148c8e",
+      "text": "What is the speed of light?",
+      "type": "Short Answer",
+      "difficulty": "Easy",
+      "marks": 5,
+      "part": "B",
+      "answer": "",
+      "options": null,
+      "metadata": {
+        "selection_order": 3,
+        "balance_timestamp": "2025-07-30T01:54:34.742593",
+        "part": "B"
+      }
+    },
+    {
+      "id": "q_10a09b",
+      "text": "Define Newton's First Law",
+      "type": "Long Answer",
+      "difficulty": "Medium",
+      "marks": 5,
+      "part": "B",
+      "answer": "",
+      "options": null,
+      "metadata": {
+        "selection_order": 4,
+        "balance_timestamp": "2025-07-30T01:54:34.742594",
+        "part": "B"
+      }
+    }
+  ]
+}

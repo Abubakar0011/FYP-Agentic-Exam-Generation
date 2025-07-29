@@ -1,0 +1,258 @@
+{
+  "thread_id": "workflow_80acde47",
+  "timestamp": 1753828720.291265,
+  "stage": "error_balancing_complete",
+  "state": {
+    "exam_spec": {
+      "subject": "Computer Science",
+      "topics": [
+        "Data Structures",
+        "Algorithms"
+      ],
+      "question_types": [
+        "Multiple Choice",
+        "Short Answer"
+      ],
+      "difficulty_distribution": {
+        "Easy": 0.3,
+        "Medium": 0.5,
+        "Hard": 0.2
+      },
+      "total_questions": 20
+    },
+    "generated_questions": [
+      {
+        "id": "q_8ac5f3",
+        "text": "What is the time complexity of the linear search algorithm in a linked list?\n",
+        "type": "Multiple Choice",
+        "difficulty": "Medium",
+        "answer": "O(n)",
+        "marks": 5,
+        "options": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ],
+        "metadata": {
+          "quality_score": 9.0,
+          "generation_timestamp": "2025-07-30T03:38:37.619368",
+          "selection_order": 1,
+          "balance_timestamp": "2025-07-30T03:38:40.285857",
+          "display_order": 4,
+          "ordering_strategy": "difficulty_progressive"
+        }
+      },
+      {
+        "id": "cs_06d4a2",
+        "text": "Explain the difference between arrays and linked lists. Discuss their advantages and disadvantages in terms of memory usage and time complexity for common operations.",
+        "type": "Short Answer",
+        "difficulty": "Medium",
+        "answer": "",
+        "marks": 10,
+        "options": null,
+        "metadata": {
+          "part": "B",
+          "topic": "data_structures",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Comparative analysis of fundamental data structures",
+          "expected_points": [
+            "Memory allocation differences (contiguous vs non-contiguous)",
+            "Time complexity for access, insertion, deletion",
+            "Memory overhead considerations",
+            "Cache performance implications"
+          ],
+          "selection_order": 4,
+          "balance_timestamp": "2025-07-30T03:38:40.286174",
+          "display_order": 2,
+          "ordering_strategy": "difficulty_progressive"
+        }
+      },
+      {
+        "id": "cs_cb7ad5",
+        "text": "What is the time complexity of the quicksort algorithm in the average case?",
+        "type": "Multiple Choice",
+        "difficulty": "Medium",
+        "answer": "O(n log n)",
+        "marks": 2,
+        "options": [
+          "O(n)",
+          "O(n log n)",
+          "O(n\u00b2)",
+          "O(log n)"
+        ],
+        "metadata": {
+          "part": "A",
+          "topic": "algorithms",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Sorting algorithm complexity analysis",
+          "expected_points": [],
+          "selection_order": 2,
+          "balance_timestamp": "2025-07-30T03:38:40.286162",
+          "display_order": 3,
+          "ordering_strategy": "difficulty_progressive"
+        }
+      },
+      {
+        "id": "cs_6d8661",
+        "text": "Explain the divide and conquer approach using merge sort as an example. Analyze its time and space complexity.",
+        "type": "Short Answer",
+        "difficulty": "Medium",
+        "answer": "",
+        "marks": 10,
+        "options": null,
+        "metadata": {
+          "part": "B",
+          "topic": "algorithms",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Divide and conquer paradigm understanding",
+          "expected_points": [
+            "Divide and conquer principle",
+            "Merge sort algorithm steps",
+            "Recurrence relation analysis",
+            "Time and space complexity derivation"
+          ],
+          "selection_order": 3,
+          "balance_timestamp": "2025-07-30T03:38:40.286171",
+          "display_order": 1,
+          "ordering_strategy": "difficulty_progressive"
+        }
+      }
+    ],
+    "retrieved_questions": [],
+    "balanced_questions": [
+      {
+        "id": "q_8ac5f3",
+        "text": "What is the time complexity of the linear search algorithm in a linked list?\n",
+        "type": "Multiple Choice",
+        "difficulty": "Medium",
+        "answer": "O(n)",
+        "marks": 5,
+        "options": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n log n)"
+        ],
+        "metadata": {
+          "quality_score": 9.0,
+          "generation_timestamp": "2025-07-30T03:38:37.619368",
+          "selection_order": 1,
+          "balance_timestamp": "2025-07-30T03:38:40.285857",
+          "display_order": 4,
+          "ordering_strategy": "difficulty_progressive"
+        }
+      },
+      {
+        "id": "cs_cb7ad5",
+        "text": "What is the time complexity of the quicksort algorithm in the average case?",
+        "type": "Multiple Choice",
+        "difficulty": "Medium",
+        "answer": "O(n log n)",
+        "marks": 2,
+        "options": [
+          "O(n)",
+          "O(n log n)",
+          "O(n\u00b2)",
+          "O(log n)"
+        ],
+        "metadata": {
+          "part": "A",
+          "topic": "algorithms",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Sorting algorithm complexity analysis",
+          "expected_points": [],
+          "selection_order": 2,
+          "balance_timestamp": "2025-07-30T03:38:40.286162",
+          "display_order": 3,
+          "ordering_strategy": "difficulty_progressive"
+        }
+      },
+      {
+        "id": "cs_6d8661",
+        "text": "Explain the divide and conquer approach using merge sort as an example. Analyze its time and space complexity.",
+        "type": "Short Answer",
+        "difficulty": "Medium",
+        "answer": "",
+        "marks": 10,
+        "options": null,
+        "metadata": {
+          "part": "B",
+          "topic": "algorithms",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Divide and conquer paradigm understanding",
+          "expected_points": [
+            "Divide and conquer principle",
+            "Merge sort algorithm steps",
+            "Recurrence relation analysis",
+            "Time and space complexity derivation"
+          ],
+          "selection_order": 3,
+          "balance_timestamp": "2025-07-30T03:38:40.286171",
+          "display_order": 1,
+          "ordering_strategy": "difficulty_progressive"
+        }
+      },
+      {
+        "id": "cs_06d4a2",
+        "text": "Explain the difference between arrays and linked lists. Discuss their advantages and disadvantages in terms of memory usage and time complexity for common operations.",
+        "type": "Short Answer",
+        "difficulty": "Medium",
+        "answer": "",
+        "marks": 10,
+        "options": null,
+        "metadata": {
+          "part": "B",
+          "topic": "data_structures",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Comparative analysis of fundamental data structures",
+          "expected_points": [
+            "Memory allocation differences (contiguous vs non-contiguous)",
+            "Time complexity for access, insertion, deletion",
+            "Memory overhead considerations",
+            "Cache performance implications"
+          ],
+          "selection_order": 4,
+          "balance_timestamp": "2025-07-30T03:38:40.286174",
+          "display_order": 2,
+          "ordering_strategy": "difficulty_progressive"
+        }
+      }
+    ],
+    "composed_exam": null,
+    "student_answers": {},
+    "grading_results": {},
+    "feedback": {},
+    "stage": "balancing_complete",
+    "generation_complete": true,
+    "retrieval_complete": true,
+    "balance_complete": true,
+    "composition_complete": false,
+    "grading_complete": false,
+    "workflow_complete": false,
+    "subject": "Computer Science",
+    "topics": [
+      "Data Structures",
+      "Algorithms"
+    ],
+    "difficulty": null,
+    "institution": null,
+    "department": null,
+    "course_code": null,
+    "exam_type": null,
+    "duration": null,
+    "instructions": null,
+    "conversation_history": null,
+    "learning_context": null,
+    "last_error": "'NoneType' object has no attribute 'split'",
+    "retry_count": 1,
+    "execution_time": null,
+    "checkpoint_count": 0
+  }
+}

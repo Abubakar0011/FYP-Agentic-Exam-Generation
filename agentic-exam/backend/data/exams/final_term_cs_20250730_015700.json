@@ -1,0 +1,95 @@
+{
+  "exam_info": {
+    "institution": "Agentic University",
+    "department": "Department of Computer Science",
+    "course_code": "CS101",
+    "course_title": "Computer Science",
+    "exam_type": "Midterm",
+    "semester": "Fall 2024",
+    "duration": 120,
+    "total_marks": 100,
+    "part_a_marks": 20,
+    "part_b_marks": 80,
+    "instructions": [
+      "Read all questions carefully before answering.",
+      "Answer all questions.",
+      "Time allowed: 2 hours",
+      "Show all working for calculation questions."
+    ],
+    "special_instructions": {
+      "part_a": "Choose the most appropriate answer for each question. Each question carries 2 marks.",
+      "part_b": "Answer any EIGHT questions. All questions carry equal marks (10 marks each)."
+    }
+  },
+  "generation_timestamp": "2025-07-30T01:57:00.054367",
+  "questions": [
+    {
+      "id": "q_d91373",
+      "text": "What is the difference between TCP and UDP protocols?",
+      "type": "Short Answer",
+      "difficulty": "Medium",
+      "marks": 10,
+      "part": "B",
+      "answer": "",
+      "options": null,
+      "metadata": {
+        "part": "B",
+        "topic": "General",
+        "selection_order": 1,
+        "balance_timestamp": "2025-07-30T01:57:00.047518"
+      }
+    },
+    {
+      "id": "q_53870a",
+      "text": "Define Newton's First Law",
+      "type": "Long Answer",
+      "difficulty": "Medium",
+      "marks": 5,
+      "part": "B",
+      "answer": "",
+      "options": null,
+      "metadata": {
+        "selection_order": 2,
+        "balance_timestamp": "2025-07-30T01:57:00.047530",
+        "part": "B"
+      }
+    },
+    {
+      "id": "q_15a63c",
+      "text": "What is the speed of light?",
+      "type": "Short Answer",
+      "difficulty": "Easy",
+      "marks": 5,
+      "part": "B",
+      "answer": "",
+      "options": null,
+      "metadata": {
+        "selection_order": 3,
+        "balance_timestamp": "2025-07-30T01:57:00.047531",
+        "part": "B"
+      }
+    },
+    {
+      "id": "q_36886f",
+      "text": "What is the main advantage of using renewable energy sources over non-renewable sources?\n",
+      "type": "Multiple Choice",
+      "difficulty": "Medium",
+      "marks": 5,
+      "part": "A",
+      "answer": "Lower environmental impact and sustainable future",
+      "options": [
+        "Reduced energy storage costs",
+        "Increased energy independence for countries",
+        "Lower environmental impact and sustainable future",
+        "Improved energy transmission infrastructure"
+      ],
+      "metadata": {
+        "quality_score": 8.0,
+        "generation_timestamp": "2025-07-30T01:56:52.187648",
+        "selection_order": 4,
+        "balance_timestamp": "2025-07-30T01:57:00.047532",
+        "part": "A"
+      }
+    }
+  ]
+}

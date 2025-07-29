@@ -1,0 +1,113 @@
+{
+  "exam_info": {
+    "title": "Computer Science Fundamentals Test",
+    "institution": "University of Engineering and Technology",
+    "department": "Department of Computer Science",
+    "course_code": "CS-101",
+    "course_title": "Computer Science Fundamentals",
+    "exam_type": "Practice Test",
+    "semester": "Fall 2024",
+    "duration": 90,
+    "total_marks": 100,
+    "part_a_marks": 20,
+    "part_b_marks": 80,
+    "instructions": [
+      "Read all questions carefully before answering.",
+      "Answer all questions in Part A.",
+      "Answer any EIGHT questions from Part B.",
+      "Time allowed: 90 minutes"
+    ],
+    "special_instructions": {
+      "part_a": "Choose the most appropriate answer for each question. Each question carries 2 marks.",
+      "part_b": "Answer any questions. All questions carry equal marks."
+    }
+  },
+  "generation_timestamp": "2025-07-30T01:56:39.339687",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "What is the primary function of an operating system?",
+      "type": "Multiple Choice",
+      "difficulty": "Easy",
+      "marks": 2,
+      "part": "A",
+      "answer": "To manage hardware and software resources",
+      "options": [
+        "To manage hardware and software resources",
+        "To compile programs",
+        "To create databases",
+        "To design user interfaces"
+      ],
+      "metadata": {
+        "explanation": "The primary function of an operating system is to manage and coordinate hardware and software resources.",
+        "part": "A"
+      }
+    },
+    {
+      "id": "q2",
+      "text": "Explain the difference between a process and a thread in computer science.",
+      "type": "Short Answer",
+      "difficulty": "Medium",
+      "marks": 5,
+      "part": "B",
+      "answer": "A process is an independent program in execution with its own memory space, while a thread is a lightweight sub-process that shares memory with other threads in the same process.",
+      "options": null,
+      "metadata": {
+        "explanation": "Processes provide isolation and security, while threads enable efficient concurrent execution within a process.",
+        "part": "B"
+      }
+    },
+    {
+      "id": "q3",
+      "text": "What is the time complexity of binary search?",
+      "type": "Multiple Choice",
+      "difficulty": "Medium",
+      "marks": 3,
+      "part": "A",
+      "answer": "O(log n)",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(n²)",
+        "O(1)"
+      ],
+      "metadata": {
+        "explanation": "Binary search divides the search space in half with each comparison, resulting in logarithmic time complexity.",
+        "part": "A"
+      }
+    },
+    {
+      "id": "q4",
+      "text": "What is encapsulation in object-oriented programming?",
+      "type": "Short Answer",
+      "difficulty": "Easy",
+      "marks": 4,
+      "part": "B",
+      "answer": "Encapsulation is the bundling of data and methods that operate on that data within a single unit or class.",
+      "options": null,
+      "metadata": {
+        "explanation": "Encapsulation helps in data hiding and provides security by restricting direct access to object data.",
+        "part": "B"
+      }
+    },
+    {
+      "id": "q5",
+      "text": "Which data structure follows LIFO principle?",
+      "type": "Multiple Choice",
+      "difficulty": "Easy",
+      "marks": 2,
+      "part": "A",
+      "answer": "Stack",
+      "options": [
+        "Queue",
+        "Stack",
+        "Array",
+        "Linked List"
+      ],
+      "metadata": {
+        "explanation": "Stack follows Last In, First Out (LIFO) principle where the last element added is the first to be removed.",
+        "part": "A"
+      }
+    }
+  ]
+}

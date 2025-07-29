@@ -1,0 +1,469 @@
+[
+  {
+    "id": "A1",
+    "text": "What is the time complexity of binary search in a sorted array?",
+    "type": "Multiple Choice",
+    "difficulty": "Medium",
+    "answer": "O(log n)",
+    "marks": 2,
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(n\u00b2)",
+      "O(1)"
+    ],
+    "metadata": {
+      "part": "A",
+      "explanation": "Binary search divides search space in half each iteration",
+      "display_order": 7,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "A2",
+    "text": "Which data structure follows LIFO (Last In First Out) principle?",
+    "type": "Multiple Choice",
+    "difficulty": "Easy",
+    "answer": "Stack",
+    "marks": 2,
+    "options": [
+      "Queue",
+      "Stack",
+      "Array",
+      "Linked List"
+    ],
+    "metadata": {
+      "part": "A",
+      "explanation": "Stack operations: push (add) and pop (remove) from top",
+      "display_order": 9,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "A3",
+    "text": "What is the primary function of an operating system?",
+    "type": "Multiple Choice",
+    "difficulty": "Easy",
+    "answer": "To manage hardware and software resources",
+    "marks": 2,
+    "options": [
+      "To manage hardware and software resources",
+      "To compile programs",
+      "To create databases",
+      "To design user interfaces"
+    ],
+    "metadata": {
+      "part": "A",
+      "explanation": "OS manages system resources and provides services",
+      "display_order": 2,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "A4",
+    "text": "In object-oriented programming, what is inheritance?",
+    "type": "Multiple Choice",
+    "difficulty": "Medium",
+    "answer": "A mechanism where a class acquires properties of another class",
+    "marks": 2,
+    "options": [
+      "A mechanism where a class acquires properties of another class",
+      "A way to hide data from other classes",
+      "A method to create multiple objects",
+      "A technique to overload operators"
+    ],
+    "metadata": {
+      "part": "A",
+      "explanation": "Inheritance allows code reuse and establishing relationships",
+      "display_order": 3,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "A5",
+    "text": "What is the space complexity of merge sort algorithm?",
+    "type": "Multiple Choice",
+    "difficulty": "Medium",
+    "answer": "O(n)",
+    "marks": 2,
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "metadata": {
+      "part": "A",
+      "explanation": "Merge sort requires additional space for merging",
+      "display_order": 5,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "A6",
+    "text": "Which of the following is NOT a programming paradigm?",
+    "type": "Multiple Choice",
+    "difficulty": "Easy",
+    "answer": "Compilation",
+    "marks": 2,
+    "options": [
+      "Object-Oriented",
+      "Functional",
+      "Procedural",
+      "Compilation"
+    ],
+    "metadata": {
+      "part": "A",
+      "explanation": "Compilation is a process, not a programming paradigm",
+      "display_order": 6,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "A7",
+    "text": "What is the main purpose of a hash function in data structures?",
+    "type": "Multiple Choice",
+    "difficulty": "Medium",
+    "answer": "To map keys to array indices efficiently",
+    "marks": 2,
+    "options": [
+      "To sort data in ascending order",
+      "To map keys to array indices efficiently",
+      "To encrypt sensitive information",
+      "To compress large files"
+    ],
+    "metadata": {
+      "part": "A",
+      "explanation": "Hash functions enable fast data retrieval in hash tables",
+      "display_order": 8,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "A8",
+    "text": "In database systems, what does ACID stand for?",
+    "type": "Multiple Choice",
+    "difficulty": "Hard",
+    "answer": "Atomicity, Consistency, Isolation, Durability",
+    "marks": 2,
+    "options": [
+      "Atomicity, Consistency, Isolation, Durability",
+      "Authentication, Control, Integration, Data",
+      "Access, Create, Insert, Delete",
+      "Algorithm, Computation, Implementation, Design"
+    ],
+    "metadata": {
+      "part": "A",
+      "explanation": "ACID properties ensure database transaction reliability",
+      "display_order": 1,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "A9",
+    "text": "What is the worst-case time complexity of quicksort?",
+    "type": "Multiple Choice",
+    "difficulty": "Medium",
+    "answer": "O(n\u00b2)",
+    "marks": 2,
+    "options": [
+      "O(n log n)",
+      "O(n\u00b2)",
+      "O(n)",
+      "O(log n)"
+    ],
+    "metadata": {
+      "part": "A",
+      "explanation": "Worst case occurs when pivot is always smallest/largest element",
+      "display_order": 4,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "A10",
+    "text": "Which protocol is used for secure communication over the internet?",
+    "type": "Multiple Choice",
+    "difficulty": "Easy",
+    "answer": "HTTPS",
+    "marks": 2,
+    "options": [
+      "HTTP",
+      "HTTPS",
+      "FTP",
+      "SMTP"
+    ],
+    "metadata": {
+      "part": "A",
+      "explanation": "HTTPS provides encrypted communication using SSL/TLS",
+      "display_order": 10,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "B1",
+    "text": "Explain the concept of polymorphism in object-oriented programming with suitable examples. Discuss both compile-time and runtime polymorphism.",
+    "type": "Long Answer",
+    "difficulty": "Medium",
+    "answer": "Polymorphism allows objects of different types to be treated as objects of a common base type. Compile-time polymorphism includes method overloading and operator overloading. Runtime polymorphism is achieved through method overriding and virtual functions.",
+    "marks": 10,
+    "options": null,
+    "metadata": {
+      "part": "B",
+      "keywords": [
+        "polymorphism",
+        "overloading",
+        "overriding",
+        "virtual functions"
+      ],
+      "expected_points": [
+        "Definition",
+        "Compile-time examples",
+        "Runtime examples",
+        "Benefits"
+      ],
+      "display_order": 14,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "B2",
+    "text": "Compare and contrast different sorting algorithms (Bubble Sort, Selection Sort, Merge Sort, Quick Sort) in terms of time complexity, space complexity, and stability.",
+    "type": "Long Answer",
+    "difficulty": "Hard",
+    "answer": "Detailed comparison of sorting algorithms including best/average/worst case complexities, space requirements, and stability analysis.",
+    "marks": 10,
+    "options": null,
+    "metadata": {
+      "part": "B",
+      "keywords": [
+        "sorting",
+        "time complexity",
+        "space complexity",
+        "stability"
+      ],
+      "expected_points": [
+        "Algorithm descriptions",
+        "Complexity analysis",
+        "Stability comparison",
+        "Use cases"
+      ],
+      "display_order": 20,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "B3",
+    "text": "Design and implement a Binary Search Tree (BST). Write functions for insertion, deletion, and searching. Analyze the time complexity of each operation.",
+    "type": "Long Answer",
+    "difficulty": "Hard",
+    "answer": "BST implementation with node structure, insertion algorithm, deletion with three cases, search function, and complexity analysis.",
+    "marks": 10,
+    "options": null,
+    "metadata": {
+      "part": "B",
+      "keywords": [
+        "BST",
+        "insertion",
+        "deletion",
+        "searching",
+        "time complexity"
+      ],
+      "expected_points": [
+        "Node structure",
+        "Insertion logic",
+        "Deletion cases",
+        "Search algorithm",
+        "Complexity analysis"
+      ],
+      "display_order": 17,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "B4",
+    "text": "Explain the concept of deadlock in operating systems. Discuss the four necessary conditions for deadlock and various deadlock prevention strategies.",
+    "type": "Long Answer",
+    "difficulty": "Medium",
+    "answer": "Deadlock occurs when processes wait indefinitely for resources. Four conditions: mutual exclusion, hold and wait, no preemption, circular wait. Prevention strategies include resource allocation graphs and banker's algorithm.",
+    "marks": 10,
+    "options": null,
+    "metadata": {
+      "part": "B",
+      "keywords": [
+        "deadlock",
+        "mutual exclusion",
+        "prevention",
+        "banker algorithm"
+      ],
+      "expected_points": [
+        "Definition",
+        "Four conditions",
+        "Prevention methods",
+        "Detection algorithms"
+      ],
+      "display_order": 16,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "B5",
+    "text": "Describe the OSI model in detail. Explain the function of each layer and provide examples of protocols used at each layer.",
+    "type": "Long Answer",
+    "difficulty": "Medium",
+    "answer": "OSI model has 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application. Each layer has specific functions and protocols.",
+    "marks": 10,
+    "options": null,
+    "metadata": {
+      "part": "B",
+      "keywords": [
+        "OSI model",
+        "layers",
+        "protocols",
+        "networking"
+      ],
+      "expected_points": [
+        "7 layers description",
+        "Layer functions",
+        "Protocol examples",
+        "Data flow"
+      ],
+      "display_order": 11,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "B6",
+    "text": "Explain database normalization. Discuss the first three normal forms (1NF, 2NF, 3NF) with examples and explain why normalization is important.",
+    "type": "Long Answer",
+    "difficulty": "Medium",
+    "answer": "Normalization eliminates data redundancy and ensures data integrity. 1NF removes repeating groups, 2NF eliminates partial dependencies, 3NF removes transitive dependencies.",
+    "marks": 10,
+    "options": null,
+    "metadata": {
+      "part": "B",
+      "keywords": [
+        "normalization",
+        "1NF",
+        "2NF",
+        "3NF",
+        "redundancy"
+      ],
+      "expected_points": [
+        "Purpose of normalization",
+        "1NF rules",
+        "2NF rules",
+        "3NF rules",
+        "Benefits"
+      ],
+      "display_order": 15,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "B7",
+    "text": "Write and explain the implementation of Dijkstra's shortest path algorithm. Analyze its time complexity and discuss its applications.",
+    "type": "Long Answer",
+    "difficulty": "Hard",
+    "answer": "Dijkstra's algorithm finds shortest paths from source to all vertices using greedy approach with priority queue. Time complexity O((V+E)logV) with binary heap.",
+    "marks": 10,
+    "options": null,
+    "metadata": {
+      "part": "B",
+      "keywords": [
+        "Dijkstra",
+        "shortest path",
+        "greedy",
+        "priority queue"
+      ],
+      "expected_points": [
+        "Algorithm steps",
+        "Implementation",
+        "Complexity analysis",
+        "Applications"
+      ],
+      "display_order": 12,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "B8",
+    "text": "Explain the concept of virtual memory in operating systems. Discuss paging, page replacement algorithms, and the benefits of virtual memory.",
+    "type": "Long Answer",
+    "difficulty": "Medium",
+    "answer": "Virtual memory allows programs to use more memory than physically available. Paging divides memory into fixed-size pages. Replacement algorithms include FIFO, LRU, Optimal.",
+    "marks": 10,
+    "options": null,
+    "metadata": {
+      "part": "B",
+      "keywords": [
+        "virtual memory",
+        "paging",
+        "page replacement",
+        "LRU",
+        "FIFO"
+      ],
+      "expected_points": [
+        "Virtual memory concept",
+        "Paging mechanism",
+        "Replacement algorithms",
+        "Benefits"
+      ],
+      "display_order": 13,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "B9",
+    "text": "Design and analyze a solution for the Producer-Consumer problem using semaphores. Explain how synchronization is achieved and discuss potential issues.",
+    "type": "Long Answer",
+    "difficulty": "Hard",
+    "answer": "Producer-Consumer problem solved using binary and counting semaphores. Synchronization prevents race conditions and ensures mutual exclusion on shared buffer.",
+    "marks": 10,
+    "options": null,
+    "metadata": {
+      "part": "B",
+      "keywords": [
+        "producer-consumer",
+        "semaphores",
+        "synchronization",
+        "mutual exclusion"
+      ],
+      "expected_points": [
+        "Problem description",
+        "Semaphore solution",
+        "Synchronization logic",
+        "Potential issues"
+      ],
+      "display_order": 18,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  },
+  {
+    "id": "B10",
+    "text": "Explain the concept of Big Data and discuss the challenges and technologies involved. Cover the 5 V's of Big Data and popular frameworks like Hadoop and Spark.",
+    "type": "Long Answer",
+    "difficulty": "Medium",
+    "answer": "Big Data refers to datasets too large for traditional processing. 5 V's: Volume, Velocity, Variety, Veracity, Value. Hadoop provides distributed storage and processing, Spark offers in-memory computing.",
+    "marks": 10,
+    "options": null,
+    "metadata": {
+      "part": "B",
+      "keywords": [
+        "Big Data",
+        "5 Vs",
+        "Hadoop",
+        "Spark",
+        "distributed systems"
+      ],
+      "expected_points": [
+        "Big Data definition",
+        "5 V's explanation",
+        "Hadoop ecosystem",
+        "Spark features",
+        "Use cases"
+      ],
+      "display_order": 19,
+      "ordering_strategy": "difficulty_progressive"
+    }
+  }
+]

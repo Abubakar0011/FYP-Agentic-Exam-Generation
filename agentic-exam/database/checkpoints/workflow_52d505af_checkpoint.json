@@ -1,0 +1,242 @@
+{
+  "thread_id": "workflow_52d505af",
+  "timestamp": 1753826329.8129349,
+  "stage": "error_balancing_complete",
+  "state": {
+    "exam_spec": {
+      "subject": "Computer Science",
+      "topics": [
+        "Data Structures",
+        "Algorithms"
+      ],
+      "question_types": [
+        "Multiple Choice",
+        "Short Answer"
+      ],
+      "difficulty_distribution": {
+        "Easy": 0.3,
+        "Medium": 0.5,
+        "Hard": 0.2
+      },
+      "total_questions": 20
+    },
+    "generated_questions": [
+      {
+        "id": "cs_22cf0f",
+        "text": "Which data structure uses LIFO (Last In First Out) principle?",
+        "type": "Multiple Choice",
+        "difficulty": "Easy",
+        "answer": "Stack",
+        "marks": 2,
+        "options": [
+          "Queue",
+          "Stack",
+          "Array",
+          "Linked List"
+        ],
+        "metadata": {
+          "part": "A",
+          "topic": "data_structures",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Understanding basic data structure principles",
+          "expected_points": [],
+          "selection_order": 2,
+          "balance_timestamp": "2025-07-30T02:58:49.809632"
+        }
+      },
+      {
+        "id": "cs_af95cc",
+        "text": "Explain the difference between arrays and linked lists. Discuss their advantages and disadvantages in terms of memory usage and time complexity for common operations.",
+        "type": "Short Answer",
+        "difficulty": "Medium",
+        "answer": "",
+        "marks": 10,
+        "options": null,
+        "metadata": {
+          "part": "B",
+          "topic": "data_structures",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Comparative analysis of fundamental data structures",
+          "expected_points": [
+            "Memory allocation differences (contiguous vs non-contiguous)",
+            "Time complexity for access, insertion, deletion",
+            "Memory overhead considerations",
+            "Cache performance implications"
+          ],
+          "selection_order": 3,
+          "balance_timestamp": "2025-07-30T02:58:49.809636"
+        }
+      },
+      {
+        "id": "q_d5acec",
+        "text": "IMPROVED QUESTION:\nA popular e-commerce company uses a greedy algorithm to solve the 0/1 Knapsack problem to optimize the packing of items in a shipment. However, the algorithm is not efficient for large datasets. Which of the following algorithms can be used to improve the efficiency of the 0/1 Knapsack problem?\n",
+        "type": "Multiple Choice",
+        "difficulty": "Medium",
+        "answer": "Dynamic Programming",
+        "marks": 5,
+        "options": [
+          "Dynamic Programming",
+          "Greedy Algorithm",
+          "Branch and Bound",
+          "Linear Programming"
+        ],
+        "metadata": {
+          "regenerated": true,
+          "improvement_attempt": true,
+          "selection_order": 1,
+          "balance_timestamp": "2025-07-30T02:58:49.809599"
+        }
+      },
+      {
+        "id": "cs_e07f54",
+        "text": "Explain the divide and conquer approach using merge sort as an example. Analyze its time and space complexity.",
+        "type": "Short Answer",
+        "difficulty": "Medium",
+        "answer": "",
+        "marks": 10,
+        "options": null,
+        "metadata": {
+          "part": "B",
+          "topic": "algorithms",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Divide and conquer paradigm understanding",
+          "expected_points": [
+            "Divide and conquer principle",
+            "Merge sort algorithm steps",
+            "Recurrence relation analysis",
+            "Time and space complexity derivation"
+          ],
+          "selection_order": 4,
+          "balance_timestamp": "2025-07-30T02:58:49.809639"
+        }
+      }
+    ],
+    "retrieved_questions": [],
+    "balanced_questions": [
+      {
+        "id": "q_d5acec",
+        "text": "IMPROVED QUESTION:\nA popular e-commerce company uses a greedy algorithm to solve the 0/1 Knapsack problem to optimize the packing of items in a shipment. However, the algorithm is not efficient for large datasets. Which of the following algorithms can be used to improve the efficiency of the 0/1 Knapsack problem?\n",
+        "type": "Multiple Choice",
+        "difficulty": "Medium",
+        "answer": "Dynamic Programming",
+        "marks": 5,
+        "options": [
+          "Dynamic Programming",
+          "Greedy Algorithm",
+          "Branch and Bound",
+          "Linear Programming"
+        ],
+        "metadata": {
+          "regenerated": true,
+          "improvement_attempt": true,
+          "selection_order": 1,
+          "balance_timestamp": "2025-07-30T02:58:49.809599"
+        }
+      },
+      {
+        "id": "cs_22cf0f",
+        "text": "Which data structure uses LIFO (Last In First Out) principle?",
+        "type": "Multiple Choice",
+        "difficulty": "Easy",
+        "answer": "Stack",
+        "marks": 2,
+        "options": [
+          "Queue",
+          "Stack",
+          "Array",
+          "Linked List"
+        ],
+        "metadata": {
+          "part": "A",
+          "topic": "data_structures",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Understanding basic data structure principles",
+          "expected_points": [],
+          "selection_order": 2,
+          "balance_timestamp": "2025-07-30T02:58:49.809632"
+        }
+      },
+      {
+        "id": "cs_af95cc",
+        "text": "Explain the difference between arrays and linked lists. Discuss their advantages and disadvantages in terms of memory usage and time complexity for common operations.",
+        "type": "Short Answer",
+        "difficulty": "Medium",
+        "answer": "",
+        "marks": 10,
+        "options": null,
+        "metadata": {
+          "part": "B",
+          "topic": "data_structures",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Comparative analysis of fundamental data structures",
+          "expected_points": [
+            "Memory allocation differences (contiguous vs non-contiguous)",
+            "Time complexity for access, insertion, deletion",
+            "Memory overhead considerations",
+            "Cache performance implications"
+          ],
+          "selection_order": 3,
+          "balance_timestamp": "2025-07-30T02:58:49.809636"
+        }
+      },
+      {
+        "id": "cs_e07f54",
+        "text": "Explain the divide and conquer approach using merge sort as an example. Analyze its time and space complexity.",
+        "type": "Short Answer",
+        "difficulty": "Medium",
+        "answer": "",
+        "marks": 10,
+        "options": null,
+        "metadata": {
+          "part": "B",
+          "topic": "algorithms",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Divide and conquer paradigm understanding",
+          "expected_points": [
+            "Divide and conquer principle",
+            "Merge sort algorithm steps",
+            "Recurrence relation analysis",
+            "Time and space complexity derivation"
+          ],
+          "selection_order": 4,
+          "balance_timestamp": "2025-07-30T02:58:49.809639"
+        }
+      }
+    ],
+    "composed_exam": null,
+    "student_answers": {},
+    "grading_results": {},
+    "feedback": {},
+    "stage": "balancing_complete",
+    "generation_complete": true,
+    "retrieval_complete": true,
+    "balance_complete": true,
+    "composition_complete": false,
+    "grading_complete": false,
+    "workflow_complete": false,
+    "subject": "Computer Science",
+    "topics": [
+      "Data Structures",
+      "Algorithms"
+    ],
+    "difficulty": null,
+    "institution": null,
+    "department": null,
+    "course_code": null,
+    "exam_type": null,
+    "duration": null,
+    "instructions": null,
+    "conversation_history": null,
+    "learning_context": null,
+    "last_error": "1 validation error for ExamSpec\ntotal_questions\n  Input should be greater than or equal to 5 [type=greater_than_equal, input_value=4, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.11/v/greater_than_equal",
+    "retry_count": 1,
+    "execution_time": null,
+    "checkpoint_count": 0
+  }
+}

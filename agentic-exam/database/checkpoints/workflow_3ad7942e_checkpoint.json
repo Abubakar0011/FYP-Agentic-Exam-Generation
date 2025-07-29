@@ -1,0 +1,258 @@
+{
+  "thread_id": "workflow_3ad7942e",
+  "timestamp": 1753826938.159956,
+  "stage": "error_balancing_complete",
+  "state": {
+    "exam_spec": {
+      "subject": "Computer Science",
+      "topics": [
+        "Data Structures",
+        "Algorithms"
+      ],
+      "question_types": [
+        "Multiple Choice",
+        "Short Answer"
+      ],
+      "difficulty_distribution": {
+        "Easy": 0.3,
+        "Medium": 0.5,
+        "Hard": 0.2
+      },
+      "total_questions": 20
+    },
+    "generated_questions": [
+      {
+        "id": "cs_f93dfa",
+        "text": "Which data structure uses LIFO (Last In First Out) principle?",
+        "type": "Multiple Choice",
+        "difficulty": "Easy",
+        "answer": "Stack",
+        "marks": 2,
+        "options": [
+          "Queue",
+          "Stack",
+          "Array",
+          "Linked List"
+        ],
+        "metadata": {
+          "part": "A",
+          "topic": "data_structures",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Understanding basic data structure principles",
+          "expected_points": [],
+          "selection_order": 3,
+          "balance_timestamp": "2025-07-30T03:08:58.156907",
+          "display_order": 1,
+          "ordering_strategy": "difficulty_progressive"
+        }
+      },
+      {
+        "id": "cs_eaf60d",
+        "text": "Explain the difference between arrays and linked lists. Discuss their advantages and disadvantages in terms of memory usage and time complexity for common operations.",
+        "type": "Short Answer",
+        "difficulty": "Medium",
+        "answer": "",
+        "marks": 10,
+        "options": null,
+        "metadata": {
+          "part": "B",
+          "topic": "data_structures",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Comparative analysis of fundamental data structures",
+          "expected_points": [
+            "Memory allocation differences (contiguous vs non-contiguous)",
+            "Time complexity for access, insertion, deletion",
+            "Memory overhead considerations",
+            "Cache performance implications"
+          ],
+          "selection_order": 4,
+          "balance_timestamp": "2025-07-30T03:08:58.156909",
+          "display_order": 4,
+          "ordering_strategy": "difficulty_progressive"
+        }
+      },
+      {
+        "id": "q_74e4f0",
+        "text": "What is the time complexity of the Floyd's Tortoise and Hare (Cycle Detection) algorithm?\n",
+        "type": "Multiple Choice",
+        "difficulty": "Medium",
+        "answer": "O(n)",
+        "marks": 5,
+        "options": [
+          "O(n)",
+          "O(n^2)",
+          "O(log n)",
+          "O(1)"
+        ],
+        "metadata": {
+          "quality_score": 8.5,
+          "generation_timestamp": "2025-07-30T03:08:57.433740",
+          "selection_order": 1,
+          "balance_timestamp": "2025-07-30T03:08:58.156889",
+          "display_order": 2,
+          "ordering_strategy": "difficulty_progressive"
+        }
+      },
+      {
+        "id": "cs_f2227c",
+        "text": "Explain the divide and conquer approach using merge sort as an example. Analyze its time and space complexity.",
+        "type": "Short Answer",
+        "difficulty": "Medium",
+        "answer": "",
+        "marks": 10,
+        "options": null,
+        "metadata": {
+          "part": "B",
+          "topic": "algorithms",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Divide and conquer paradigm understanding",
+          "expected_points": [
+            "Divide and conquer principle",
+            "Merge sort algorithm steps",
+            "Recurrence relation analysis",
+            "Time and space complexity derivation"
+          ],
+          "selection_order": 2,
+          "balance_timestamp": "2025-07-30T03:08:58.156903",
+          "display_order": 3,
+          "ordering_strategy": "difficulty_progressive"
+        }
+      }
+    ],
+    "retrieved_questions": [],
+    "balanced_questions": [
+      {
+        "id": "q_74e4f0",
+        "text": "What is the time complexity of the Floyd's Tortoise and Hare (Cycle Detection) algorithm?\n",
+        "type": "Multiple Choice",
+        "difficulty": "Medium",
+        "answer": "O(n)",
+        "marks": 5,
+        "options": [
+          "O(n)",
+          "O(n^2)",
+          "O(log n)",
+          "O(1)"
+        ],
+        "metadata": {
+          "quality_score": 8.5,
+          "generation_timestamp": "2025-07-30T03:08:57.433740",
+          "selection_order": 1,
+          "balance_timestamp": "2025-07-30T03:08:58.156889",
+          "display_order": 2,
+          "ordering_strategy": "difficulty_progressive"
+        }
+      },
+      {
+        "id": "cs_f2227c",
+        "text": "Explain the divide and conquer approach using merge sort as an example. Analyze its time and space complexity.",
+        "type": "Short Answer",
+        "difficulty": "Medium",
+        "answer": "",
+        "marks": 10,
+        "options": null,
+        "metadata": {
+          "part": "B",
+          "topic": "algorithms",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Divide and conquer paradigm understanding",
+          "expected_points": [
+            "Divide and conquer principle",
+            "Merge sort algorithm steps",
+            "Recurrence relation analysis",
+            "Time and space complexity derivation"
+          ],
+          "selection_order": 2,
+          "balance_timestamp": "2025-07-30T03:08:58.156903",
+          "display_order": 3,
+          "ordering_strategy": "difficulty_progressive"
+        }
+      },
+      {
+        "id": "cs_f93dfa",
+        "text": "Which data structure uses LIFO (Last In First Out) principle?",
+        "type": "Multiple Choice",
+        "difficulty": "Easy",
+        "answer": "Stack",
+        "marks": 2,
+        "options": [
+          "Queue",
+          "Stack",
+          "Array",
+          "Linked List"
+        ],
+        "metadata": {
+          "part": "A",
+          "topic": "data_structures",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Understanding basic data structure principles",
+          "expected_points": [],
+          "selection_order": 3,
+          "balance_timestamp": "2025-07-30T03:08:58.156907",
+          "display_order": 1,
+          "ordering_strategy": "difficulty_progressive"
+        }
+      },
+      {
+        "id": "cs_eaf60d",
+        "text": "Explain the difference between arrays and linked lists. Discuss their advantages and disadvantages in terms of memory usage and time complexity for common operations.",
+        "type": "Short Answer",
+        "difficulty": "Medium",
+        "answer": "",
+        "marks": 10,
+        "options": null,
+        "metadata": {
+          "part": "B",
+          "topic": "data_structures",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Comparative analysis of fundamental data structures",
+          "expected_points": [
+            "Memory allocation differences (contiguous vs non-contiguous)",
+            "Time complexity for access, insertion, deletion",
+            "Memory overhead considerations",
+            "Cache performance implications"
+          ],
+          "selection_order": 4,
+          "balance_timestamp": "2025-07-30T03:08:58.156909",
+          "display_order": 4,
+          "ordering_strategy": "difficulty_progressive"
+        }
+      }
+    ],
+    "composed_exam": null,
+    "student_answers": {},
+    "grading_results": {},
+    "feedback": {},
+    "stage": "balancing_complete",
+    "generation_complete": true,
+    "retrieval_complete": true,
+    "balance_complete": true,
+    "composition_complete": false,
+    "grading_complete": false,
+    "workflow_complete": false,
+    "subject": "Computer Science",
+    "topics": [
+      "Data Structures",
+      "Algorithms"
+    ],
+    "difficulty": null,
+    "institution": null,
+    "department": null,
+    "course_code": null,
+    "exam_type": null,
+    "duration": null,
+    "instructions": null,
+    "conversation_history": null,
+    "learning_context": null,
+    "last_error": "'NoneType' object has no attribute 'split'",
+    "retry_count": 1,
+    "execution_time": null,
+    "checkpoint_count": 0
+  }
+}

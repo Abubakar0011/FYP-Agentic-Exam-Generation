@@ -1,0 +1,242 @@
+{
+  "thread_id": "workflow_031406c5",
+  "timestamp": 1753826744.0297909,
+  "stage": "error_balancing_complete",
+  "state": {
+    "exam_spec": {
+      "subject": "Computer Science",
+      "topics": [
+        "Data Structures",
+        "Algorithms"
+      ],
+      "question_types": [
+        "Multiple Choice",
+        "Short Answer"
+      ],
+      "difficulty_distribution": {
+        "Easy": 0.3,
+        "Medium": 0.5,
+        "Hard": 0.2
+      },
+      "total_questions": 20
+    },
+    "generated_questions": [
+      {
+        "id": "cs_5b0998",
+        "text": "Which data structure uses LIFO (Last In First Out) principle?",
+        "type": "Multiple Choice",
+        "difficulty": "Easy",
+        "answer": "Stack",
+        "marks": 2,
+        "options": [
+          "Queue",
+          "Stack",
+          "Array",
+          "Linked List"
+        ],
+        "metadata": {
+          "part": "A",
+          "topic": "data_structures",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Understanding basic data structure principles",
+          "expected_points": [],
+          "selection_order": 2,
+          "balance_timestamp": "2025-07-30T03:05:44.026481"
+        }
+      },
+      {
+        "id": "cs_e1a87e",
+        "text": "Explain the difference between arrays and linked lists. Discuss their advantages and disadvantages in terms of memory usage and time complexity for common operations.",
+        "type": "Short Answer",
+        "difficulty": "Medium",
+        "answer": "",
+        "marks": 10,
+        "options": null,
+        "metadata": {
+          "part": "B",
+          "topic": "data_structures",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Comparative analysis of fundamental data structures",
+          "expected_points": [
+            "Memory allocation differences (contiguous vs non-contiguous)",
+            "Time complexity for access, insertion, deletion",
+            "Memory overhead considerations",
+            "Cache performance implications"
+          ],
+          "selection_order": 3,
+          "balance_timestamp": "2025-07-30T03:05:44.026485"
+        }
+      },
+      {
+        "id": "q_e248d4",
+        "text": "Question: What is the time complexity of the bubble sort algorithm?\n",
+        "type": "Multiple Choice",
+        "difficulty": "Medium",
+        "answer": "O(n^2)",
+        "marks": 5,
+        "options": [
+          "O(n log n)",
+          "O(n^2)",
+          "O(2^n)",
+          "O(log n)"
+        ],
+        "metadata": {
+          "quality_score": 9.0,
+          "generation_timestamp": "2025-07-30T03:05:43.253830",
+          "selection_order": 1,
+          "balance_timestamp": "2025-07-30T03:05:44.026460"
+        }
+      },
+      {
+        "id": "cs_b6aeca",
+        "text": "Explain the divide and conquer approach using merge sort as an example. Analyze its time and space complexity.",
+        "type": "Short Answer",
+        "difficulty": "Medium",
+        "answer": "",
+        "marks": 10,
+        "options": null,
+        "metadata": {
+          "part": "B",
+          "topic": "algorithms",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Divide and conquer paradigm understanding",
+          "expected_points": [
+            "Divide and conquer principle",
+            "Merge sort algorithm steps",
+            "Recurrence relation analysis",
+            "Time and space complexity derivation"
+          ],
+          "selection_order": 4,
+          "balance_timestamp": "2025-07-30T03:05:44.026488"
+        }
+      }
+    ],
+    "retrieved_questions": [],
+    "balanced_questions": [
+      {
+        "id": "q_e248d4",
+        "text": "Question: What is the time complexity of the bubble sort algorithm?\n",
+        "type": "Multiple Choice",
+        "difficulty": "Medium",
+        "answer": "O(n^2)",
+        "marks": 5,
+        "options": [
+          "O(n log n)",
+          "O(n^2)",
+          "O(2^n)",
+          "O(log n)"
+        ],
+        "metadata": {
+          "quality_score": 9.0,
+          "generation_timestamp": "2025-07-30T03:05:43.253830",
+          "selection_order": 1,
+          "balance_timestamp": "2025-07-30T03:05:44.026460"
+        }
+      },
+      {
+        "id": "cs_5b0998",
+        "text": "Which data structure uses LIFO (Last In First Out) principle?",
+        "type": "Multiple Choice",
+        "difficulty": "Easy",
+        "answer": "Stack",
+        "marks": 2,
+        "options": [
+          "Queue",
+          "Stack",
+          "Array",
+          "Linked List"
+        ],
+        "metadata": {
+          "part": "A",
+          "topic": "data_structures",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Understanding basic data structure principles",
+          "expected_points": [],
+          "selection_order": 2,
+          "balance_timestamp": "2025-07-30T03:05:44.026481"
+        }
+      },
+      {
+        "id": "cs_e1a87e",
+        "text": "Explain the difference between arrays and linked lists. Discuss their advantages and disadvantages in terms of memory usage and time complexity for common operations.",
+        "type": "Short Answer",
+        "difficulty": "Medium",
+        "answer": "",
+        "marks": 10,
+        "options": null,
+        "metadata": {
+          "part": "B",
+          "topic": "data_structures",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Comparative analysis of fundamental data structures",
+          "expected_points": [
+            "Memory allocation differences (contiguous vs non-contiguous)",
+            "Time complexity for access, insertion, deletion",
+            "Memory overhead considerations",
+            "Cache performance implications"
+          ],
+          "selection_order": 3,
+          "balance_timestamp": "2025-07-30T03:05:44.026485"
+        }
+      },
+      {
+        "id": "cs_b6aeca",
+        "text": "Explain the divide and conquer approach using merge sort as an example. Analyze its time and space complexity.",
+        "type": "Short Answer",
+        "difficulty": "Medium",
+        "answer": "",
+        "marks": 10,
+        "options": null,
+        "metadata": {
+          "part": "B",
+          "topic": "algorithms",
+          "subject": "computer_science",
+          "quality_score": 9,
+          "learning_objective": "Divide and conquer paradigm understanding",
+          "expected_points": [
+            "Divide and conquer principle",
+            "Merge sort algorithm steps",
+            "Recurrence relation analysis",
+            "Time and space complexity derivation"
+          ],
+          "selection_order": 4,
+          "balance_timestamp": "2025-07-30T03:05:44.026488"
+        }
+      }
+    ],
+    "composed_exam": null,
+    "student_answers": {},
+    "grading_results": {},
+    "feedback": {},
+    "stage": "balancing_complete",
+    "generation_complete": true,
+    "retrieval_complete": true,
+    "balance_complete": true,
+    "composition_complete": false,
+    "grading_complete": false,
+    "workflow_complete": false,
+    "subject": "Computer Science",
+    "topics": [
+      "Data Structures",
+      "Algorithms"
+    ],
+    "difficulty": null,
+    "institution": null,
+    "department": null,
+    "course_code": null,
+    "exam_type": null,
+    "duration": null,
+    "instructions": null,
+    "conversation_history": null,
+    "learning_context": null,
+    "last_error": "1 validation error for ExamSpec\ntotal_questions\n  Input should be greater than or equal to 5 [type=greater_than_equal, input_value=4, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.11/v/greater_than_equal",
+    "retry_count": 1,
+    "execution_time": null,
+    "checkpoint_count": 0
+  }
+}
