@@ -1,0 +1,52 @@
+[
+  {
+    "id": "q_ffe731",
+    "text": "What is the second law of thermodynamics and how does it relate to the concept of entropy?",
+    "type": "Short Answer",
+    "difficulty": "Medium",
+    "answer": "The second law of thermodynamics states that the total entropy of a closed system will always increase or remain constant over time, but never decrease. Entropy is a measure of the disorder or randomness of a system, and the second law suggests that as energy is transferred or transformed from one form to another, some of the energy will become unavailable to do work because it becomes random and dispersed. This is known as the \"arrow of time\", as it explains why things tend to become more disordered and less organized over time, and why it is impossible to build a machine that can convert all the heat energy put into it into useful work. The second law has far-reaching implications for our understanding of energy and its relationship to the universe, and is a fundamental principle in the fields of physics, chemistry, and engineering.",
+    "marks": 5,
+    "options": null,
+    "metadata": {}
+  },
+  {
+    "id": "q_a12f8d",
+    "text": "What is the purpose of the timing belt in a typical internal combustion engine?\n",
+    "type": "Multiple Choice",
+    "difficulty": "Medium",
+    "answer": "To transfer power from the crankshaft to the camshaft",
+    "marks": 5,
+    "options": [
+      "To transfer power from the crankshaft to the camshaft",
+      "To lubricate the engine's moving parts",
+      "To rotate the water pump and alternator",
+      "To improve engine compression and efficiency\n"
+    ],
+    "metadata": {}
+  },
+  {
+    "id": "q_e164bb",
+    "text": "Which of the following statements about the Carnot cycle is true?\n",
+    "type": "Multiple Choice",
+    "difficulty": "Medium",
+    "answer": "It is a reversible process that is limited by the efficiency of the heat engine",
+    "marks": 5,
+    "options": [
+      "It is an irreversible process",
+      "It is a reversible process that is limited by the efficiency of the heat engine",
+      "It is a type of internal combustion engine",
+      "It is a process that occurs at constant temperature and pressure\n"
+    ],
+    "metadata": {}
+  },
+  {
+    "id": "q_978607",
+    "text": "Describe the concept of torque and its relationship to rotational motion. Be sure to include the unit of measurement and a real-world example.",
+    "type": "Short Answer",
+    "difficulty": "Medium",
+    "answer": "Torque is a measure of the rotational force that causes an object to rotate or twist around a pivot point or axis. It is typically measured in units of newton-meters (N\u00b7m) or foot-pounds (ft\u00b7lb). The concept of torque is fundamental to understanding rotational motion, as it determines the amount of force needed to produce a given amount of rotational acceleration.\n\nIn the real world, torque is crucial in many applications, such as opening a jar of pickles. When you apply a twisting motion to the lid, you are generating torque, which helps to loosen the lid and allow it to come off. The amount of torque required depends on the size and shape of the jar, as well as the amount of force applied. For example, if the jar is small and tight, you may need to apply more torque to loosen the lid, whereas a larger jar with a loose lid may require less torque. Understanding the concept of torque helps us to design and engineer devices that can effectively generate the necessary rotational motion to accomplish a specific task.",
+    "marks": 5,
+    "options": null,
+    "metadata": {}
+  }
+]

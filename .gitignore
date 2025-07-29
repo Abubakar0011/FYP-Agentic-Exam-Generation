@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.env
+venv/
+
+# Data
+data/chromadb/
+data/questions/*.json
+
+# Docker
+chroma_data/
+redis_data/

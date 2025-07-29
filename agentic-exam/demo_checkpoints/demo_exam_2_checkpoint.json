@@ -1,0 +1,277 @@
+{
+  "thread_id": "demo_exam_2",
+  "timestamp": 1753786321.842968,
+  "stage": "workflow_complete",
+  "state": {
+    "exam_spec": {
+      "subject": "Computer Science",
+      "topics": [
+        "Algorithms",
+        "Data Structures"
+      ],
+      "question_types": [
+        "Multiple Choice",
+        "Short Answer",
+        "Short Answer",
+        "Numerical",
+        "Short Answer",
+        "True/False"
+      ],
+      "difficulty_distribution": {
+        "Easy": 0.25,
+        "Medium": 0.5,
+        "Hard": 0.25
+      },
+      "total_questions": 50
+    },
+    "generated_questions": [
+      {
+        "id": "q_26bfa4",
+        "text": "What is the primary goal of the sorting algorithm \"Selection Sort\"?\n",
+        "type": "Multiple Choice",
+        "difficulty": "Medium",
+        "answer": "To rearrange an array in ascending order",
+        "marks": 5,
+        "options": [
+          "To find the maximum value in an array",
+          "To rearrange an array in ascending order",
+          "To find the minimum value in an array",
+          "To find the median value in an array\n"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "q_652495",
+        "text": "What is the time complexity of the Bubble Sort algorithm, and how is it affected by the number of elements in the input list?",
+        "type": "Short Answer",
+        "difficulty": "Medium",
+        "answer": "The time complexity of the Bubble Sort algorithm is O(n^2), which means that the number of comparisons and swaps grows quadratically with the size of the input list. This is because the algorithm iterates through the list multiple times, comparing adjacent elements and swapping them if they are in the wrong order. The number of iterations is proportional to the square of the size of the input list, making it a relatively inefficient sorting algorithm for large datasets.",
+        "marks": 5,
+        "options": null,
+        "metadata": {}
+      },
+      {
+        "id": "q_32ea17",
+        "text": "What is the main advantage of using a Hash Table over a Binary Search Tree for storing and retrieving data?\n",
+        "type": "Multiple Choice",
+        "difficulty": "Medium",
+        "answer": "Hash Tables have faster search times",
+        "marks": 5,
+        "options": [
+          "Hash Tables are more memory-efficient",
+          "Hash Tables have faster search times",
+          "Hash Tables are more suitable for inserting and deleting data",
+          "Hash Tables are more scalable for large datasets\n"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "q_7b979c",
+        "text": "What is the time complexity of inserting an element at the beginning of a linked list, and how does this compare to inserting an element at the end of the list?",
+        "type": "Short Answer",
+        "difficulty": "Medium",
+        "answer": "The time complexity of inserting an element at the beginning of a linked list is O(1), also known as constant time, because we only need to update the head pointer of the list to point to the new node. On the other hand, inserting an element at the end of the list requires traversing the list to find the last node and updating its next pointer, which has a time complexity of O(n), where n is the number of nodes in the list. This is because we need to iterate through the list to find the last node, making it a linear time complexity operation. Therefore, inserting at the beginning is a more efficient operation than inserting at the end in linked lists.",
+        "marks": 5,
+        "options": null,
+        "metadata": {}
+      }
+    ],
+    "retrieved_questions": [
+      {
+        "id": "q_11721e",
+        "text": "Define Newton's First Law",
+        "type": "Long Answer",
+        "difficulty": "Medium",
+        "answer": "",
+        "marks": 5,
+        "options": null,
+        "metadata": {}
+      },
+      {
+        "id": "q_879a0c",
+        "text": "What is the speed of light?",
+        "type": "Short Answer",
+        "difficulty": "Easy",
+        "answer": "",
+        "marks": 5,
+        "options": null,
+        "metadata": {}
+      },
+      {
+        "id": "q_830803",
+        "text": "Define Newton's First Law",
+        "type": "Long Answer",
+        "difficulty": "Medium",
+        "answer": "",
+        "marks": 5,
+        "options": null,
+        "metadata": {}
+      },
+      {
+        "id": "q_41162c",
+        "text": "What is the speed of light?",
+        "type": "Short Answer",
+        "difficulty": "Easy",
+        "answer": "",
+        "marks": 5,
+        "options": null,
+        "metadata": {}
+      }
+    ],
+    "balanced_questions": [
+      {
+        "id": "q_7b979c",
+        "text": "What is the time complexity of inserting an element at the beginning of a linked list, and how does this compare to inserting an element at the end of the list?",
+        "type": "Short Answer",
+        "difficulty": "Medium",
+        "answer": "The time complexity of inserting an element at the beginning of a linked list is O(1), also known as constant time, because we only need to update the head pointer of the list to point to the new node. On the other hand, inserting an element at the end of the list requires traversing the list to find the last node and updating its next pointer, which has a time complexity of O(n), where n is the number of nodes in the list. This is because we need to iterate through the list to find the last node, making it a linear time complexity operation. Therefore, inserting at the beginning is a more efficient operation than inserting at the end in linked lists.",
+        "marks": 5,
+        "options": null,
+        "metadata": {}
+      },
+      {
+        "id": "q_26bfa4",
+        "text": "What is the primary goal of the sorting algorithm \"Selection Sort\"?\n",
+        "type": "Multiple Choice",
+        "difficulty": "Medium",
+        "answer": "To rearrange an array in ascending order",
+        "marks": 5,
+        "options": [
+          "To find the maximum value in an array",
+          "To rearrange an array in ascending order",
+          "To find the minimum value in an array",
+          "To find the median value in an array\n"
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "q_652495",
+        "text": "What is the time complexity of the Bubble Sort algorithm, and how is it affected by the number of elements in the input list?",
+        "type": "Short Answer",
+        "difficulty": "Medium",
+        "answer": "The time complexity of the Bubble Sort algorithm is O(n^2), which means that the number of comparisons and swaps grows quadratically with the size of the input list. This is because the algorithm iterates through the list multiple times, comparing adjacent elements and swapping them if they are in the wrong order. The number of iterations is proportional to the square of the size of the input list, making it a relatively inefficient sorting algorithm for large datasets.",
+        "marks": 5,
+        "options": null,
+        "metadata": {}
+      },
+      {
+        "id": "q_32ea17",
+        "text": "What is the main advantage of using a Hash Table over a Binary Search Tree for storing and retrieving data?\n",
+        "type": "Multiple Choice",
+        "difficulty": "Medium",
+        "answer": "Hash Tables have faster search times",
+        "marks": 5,
+        "options": [
+          "Hash Tables are more memory-efficient",
+          "Hash Tables have faster search times",
+          "Hash Tables are more suitable for inserting and deleting data",
+          "Hash Tables are more scalable for large datasets\n"
+        ],
+        "metadata": {}
+      }
+    ],
+    "composed_exam": {
+      "pdf": "data/exams/exam.pdf",
+      "json": "data/exams/exam.json",
+      "questions": [
+        {
+          "id": "q_7b979c",
+          "text": "What is the time complexity of inserting an element at the beginning of a linked list, and how does this compare to inserting an element at the end of the list?",
+          "type": "Short Answer",
+          "difficulty": "Medium",
+          "answer": "The time complexity of inserting an element at the beginning of a linked list is O(1), also known as constant time, because we only need to update the head pointer of the list to point to the new node. On the other hand, inserting an element at the end of the list requires traversing the list to find the last node and updating its next pointer, which has a time complexity of O(n), where n is the number of nodes in the list. This is because we need to iterate through the list to find the last node, making it a linear time complexity operation. Therefore, inserting at the beginning is a more efficient operation than inserting at the end in linked lists.",
+          "marks": 5,
+          "options": null,
+          "metadata": {}
+        },
+        {
+          "id": "q_26bfa4",
+          "text": "What is the primary goal of the sorting algorithm \"Selection Sort\"?\n",
+          "type": "Multiple Choice",
+          "difficulty": "Medium",
+          "answer": "To rearrange an array in ascending order",
+          "marks": 5,
+          "options": [
+            "To find the maximum value in an array",
+            "To rearrange an array in ascending order",
+            "To find the minimum value in an array",
+            "To find the median value in an array\n"
+          ],
+          "metadata": {}
+        },
+        {
+          "id": "q_652495",
+          "text": "What is the time complexity of the Bubble Sort algorithm, and how is it affected by the number of elements in the input list?",
+          "type": "Short Answer",
+          "difficulty": "Medium",
+          "answer": "The time complexity of the Bubble Sort algorithm is O(n^2), which means that the number of comparisons and swaps grows quadratically with the size of the input list. This is because the algorithm iterates through the list multiple times, comparing adjacent elements and swapping them if they are in the wrong order. The number of iterations is proportional to the square of the size of the input list, making it a relatively inefficient sorting algorithm for large datasets.",
+          "marks": 5,
+          "options": null,
+          "metadata": {}
+        },
+        {
+          "id": "q_32ea17",
+          "text": "What is the main advantage of using a Hash Table over a Binary Search Tree for storing and retrieving data?\n",
+          "type": "Multiple Choice",
+          "difficulty": "Medium",
+          "answer": "Hash Tables have faster search times",
+          "marks": 5,
+          "options": [
+            "Hash Tables are more memory-efficient",
+            "Hash Tables have faster search times",
+            "Hash Tables are more suitable for inserting and deleting data",
+            "Hash Tables are more scalable for large datasets\n"
+          ],
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "institution": "Stanford University",
+        "department": "Computer Science Department",
+        "course_code": "CS-161",
+        "exam_type": "Midterm Examination",
+        "duration": 120,
+        "total_marks": 20,
+        "instructions": [
+          "Answer all questions in the spaces provided.",
+          "For coding questions, write clean, readable code.",
+          "Explain your reasoning for algorithm choices.",
+          "Time allowed: 2 hours"
+        ]
+      }
+    },
+    "student_answers": {},
+    "grading_results": {},
+    "feedback": {},
+    "stage": "workflow_complete",
+    "generation_complete": true,
+    "retrieval_complete": true,
+    "balance_complete": true,
+    "composition_complete": true,
+    "grading_complete": false,
+    "workflow_complete": true,
+    "subject": "Computer Science",
+    "topics": [
+      "Algorithms",
+      "Data Structures"
+    ],
+    "difficulty": "Medium",
+    "institution": "Stanford University",
+    "department": "Computer Science Department",
+    "course_code": "CS-161",
+    "exam_type": "Midterm Examination",
+    "duration": 120,
+    "instructions": [
+      "Answer all questions in the spaces provided.",
+      "For coding questions, write clean, readable code.",
+      "Explain your reasoning for algorithm choices.",
+      "Time allowed: 2 hours"
+    ],
+    "conversation_history": null,
+    "learning_context": null,
+    "last_error": null,
+    "retry_count": 0,
+    "execution_time": null,
+    "checkpoint_count": 0
+  }
+}
