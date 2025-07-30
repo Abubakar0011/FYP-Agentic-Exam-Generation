@@ -17,7 +17,7 @@ from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_JUSTIFY
 import json
 
-from core.state import Question, QuestionType
+from backend.core.state import Question, QuestionType
 
 
 class UniversityExamComposer:

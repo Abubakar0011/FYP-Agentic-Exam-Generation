@@ -18,8 +18,8 @@ import time
 # Add project root to Python path
 sys.path.append(str(Path(__file__).parent))
 
-from enhanced_workflow import EnhancedWorkflowManager
-from core.state import AgentState, Difficulty
+from backend.enhanced_workflow import EnhancedWorkflowManager
+from backend.core.state import AgentState, Difficulty
 import json
 
 

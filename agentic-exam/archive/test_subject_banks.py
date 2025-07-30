@@ -21,10 +21,10 @@ def test_question_banks():
     try:
         # Test imports
         print("1. Testing question bank imports...")
-        from data.question_banks import get_available_subjects, get_subject_priority
-        from data.question_banks.computer_science import get_cs_questions_by_topic, COMPUTER_SCIENCE_BANK
-        from data.question_banks.artificial_intelligence import AI_BANK
-        from data.question_banks.data_science import DATA_SCIENCE_BANK
+        from backend.data.question_banks import get_available_subjects, get_subject_priority
+        from backend.data.question_banks.computer_science import get_cs_questions_by_topic, COMPUTER_SCIENCE_BANK
+        from backend.data.question_banks.artificial_intelligence import AI_BANK
+        from backend.data.question_banks.data_science import DATA_SCIENCE_BANK
         
         # Test available subjects
         subjects = get_available_subjects()
@@ -38,7 +38,7 @@ def test_question_banks():
         print(f"✅ CS topics: {cs_topics}")
         
         # Test question retrieval
-        from core.state import QuestionType
+        from backend.core.state import QuestionType
         questions = get_cs_questions_by_topic("data_structures", QuestionType.MULTIPLE_CHOICE, 2)
         print(f"✅ Retrieved {len(questions)} CS data structures questions")
         for i, q in enumerate(questions[:1]):  # Show first question
@@ -69,8 +69,8 @@ def test_workflow_integration():
     print("=" * 40)
     
     try:
-        from core.workflow import build_workflow
-        from core.state import AgentState
+        from backend.core.workflow import build_workflow
+        from backend.core.state import AgentState
         
         # Build workflow
         print("1. Building workflow...")
@@ -107,8 +107,8 @@ def test_question_generation():
     print("=" * 35)
     
     try:
-        from agents.question_gen import QuestionGenerator
-        from core.state import QuestionType, Difficulty
+        from backend.agents.question_gen import QuestionGenerator
+        from backend.core.state import QuestionType, Difficulty
         
         print("1. Initializing question generator...")
         generator = QuestionGenerator()

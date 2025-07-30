@@ -3,7 +3,7 @@ Artificial Intelligence Question Bank
 Comprehensive AI questions covering machine learning, neural networks, and AI algorithms
 """
 
-from core.state import Question, QuestionType, Difficulty
+from backend.core.state import Question, QuestionType, Difficulty
 import uuid
 
 AI_BANK = {

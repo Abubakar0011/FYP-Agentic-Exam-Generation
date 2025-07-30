@@ -323,12 +323,12 @@ Generate ONE improved question following the same format requirements.
         """Enhanced fallback with subject-specific question banks"""
         try:
             # Try to load from subject-specific banks first
-            from data.question_banks.computer_science import get_cs_questions_by_topic, get_all_cs_topics
-            from data.question_banks.artificial_intelligence import create_ai_question, AI_BANK
-            from data.question_banks.data_science import create_ds_question, DATA_SCIENCE_BANK
-            from data.question_banks.software_engineering import create_se_question, SOFTWARE_ENGINEERING_BANK
-            from data.question_banks.cyber_security import create_cyber_question, CYBER_SECURITY_BANK
-            from data.question_banks.mathematics import create_math_question, MATHEMATICS_BANK
+            from backend.data.question_banks.computer_science import get_cs_questions_by_topic, get_all_cs_topics
+            from backend.data.question_banks.artificial_intelligence import create_ai_question, AI_BANK
+            from backend.data.question_banks.data_science import create_ds_question, DATA_SCIENCE_BANK
+            from backend.data.question_banks.software_engineering import create_se_question, SOFTWARE_ENGINEERING_BANK
+            from backend.data.question_banks.cyber_security import create_cyber_question, CYBER_SECURITY_BANK
+            from backend.data.question_banks.mathematics import create_math_question, MATHEMATICS_BANK
             
             # CS has highest priority - most comprehensive bank
             if any(cs_topic in topic.lower() for cs_topic in ['data', 'algorithm', 'object', 'operating', 'network', 'computer', 'programming']):

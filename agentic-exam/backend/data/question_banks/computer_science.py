@@ -3,7 +3,7 @@ Computer Science Question Bank - Parent Priority Subject
 Comprehensive question bank covering all CS fundamentals with quality scoring
 """
 
-from core.state import Question, QuestionType, Difficulty
+from backend.core.state import Question, QuestionType, Difficulty
 import uuid
 
 # CS TOPIC STRUCTURE: Data Structures (Priority 1) > Algorithms > OOP > OS > Networks

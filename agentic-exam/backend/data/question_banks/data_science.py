@@ -1,5 +1,5 @@
 """Data Science Question Bank"""
-from core.state import Question, QuestionType, Difficulty
+from backend.core.state import Question, QuestionType, Difficulty
 import uuid
 
 DATA_SCIENCE_BANK = {

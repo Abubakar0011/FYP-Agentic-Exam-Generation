@@ -9,12 +9,12 @@ from pathlib import Path
 # Add project root to Python path
 sys.path.append(str(Path(__file__).parent))
 
-from core.state import AgentState, Difficulty, ExamSpec, QuestionType
-from agents.planning import PlanningAgent
-from agents.question_gen import QuestionGenerator
-from agents.retrieval import RetrievalAgent
-from agents.balancer import Balancer
-from agents.composer import ExamComposer
+from backend.core.state import AgentState, Difficulty, ExamSpec, QuestionType
+from backend.agents.planning import PlanningAgent
+from backend.agents.question_gen import QuestionGenerator
+from backend.agents.retrieval import RetrievalAgent
+from backend.agents.balancer import Balancer
+from backend.agents.composer import ExamComposer
 import time
 
 

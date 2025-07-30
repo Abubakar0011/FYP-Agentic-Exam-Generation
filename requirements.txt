@@ -11,6 +11,22 @@ langchain-groq>=0.1.0
 sentence-transformers >=2.2.0
 langchain-community>=0.2.0
 
+# Database & ORM (Day 1-2 Foundation)
+sqlalchemy>=2.0.0
+psycopg[binary]>=3.1.0
+alembic>=1.13.0
+pydantic-settings>=2.0.0
+
+# Authentication & Security
+passlib[bcrypt]>=1.7.0
+python-jose[cryptography]>=3.3.0
+python-multipart>=0.0.6
+
+# FastAPI & Web Framework (Day 2)
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+email-validator>=2.0.0
+
 # Utilities
 click>=8.0.0
 python-dotenv>=1.0.0
