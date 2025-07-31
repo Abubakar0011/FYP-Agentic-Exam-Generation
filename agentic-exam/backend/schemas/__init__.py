@@ -206,13 +206,132 @@ class SubjectWithDetailsResponse(SubjectResponse):
     enrollment_count: int = 0
 
 
-class UserListResponse(BaseModel):
-    """Response schema for user list with pagination"""
-    users: List[UserResponse]
+# ============================================================================
+# QUESTION SCHEMAS (NEW FOR DAY 3)
+# ============================================================================
+
+
+class QuestionType(str, Enum):
+    MCQ = "mcq"
+    TRUE_FALSE = "true_false"
+    SHORT_ANSWER = "short_answer"
+    ESSAY = "essay"
+    FILL_BLANK = "fill_blank"
+    CODING = "coding"
+
+
+class DifficultyLevel(str, Enum):
+    EASY = "easy"
+    MEDIUM = "medium"
+    HARD = "hard"
+
+
+class QuestionBase(BaseModel):
+    text: str
+    type: QuestionType
+    difficulty: DifficultyLevel
+    subject_id: int
+    topic: str
+    marks: int = 1
+    time_minutes: Optional[int] = None
+    learning_objective: Optional[str] = None
+    explanation: Optional[str] = None
+
+
+class QuestionCreate(QuestionBase):
+    options: Optional[List[str]] = None  # For MCQ questions
+    correct_answer: str
+    tags: Optional[List[str]] = None
+
+
+class QuestionUpdate(BaseModel):
+    text: Optional[str] = None
+    type: Optional[QuestionType] = None
+    difficulty: Optional[DifficultyLevel] = None
+    subject_id: Optional[int] = None
+    topic: Optional[str] = None
+    marks: Optional[int] = None
+    time_minutes: Optional[int] = None
+    learning_objective: Optional[str] = None
+    explanation: Optional[str] = None
+    options: Optional[List[str]] = None
+    correct_answer: Optional[str] = None
+    tags: Optional[List[str]] = None
+    is_active: Optional[bool] = None
+
+
+class QuestionResponse(QuestionBase):
+    id: int
+    chromadb_id: str
+    created_by: int
+    is_active: bool
+    created_at: datetime
+    updated_at: Optional[datetime]
+    
+    # Additional fields for response
+    options: Optional[List[str]] = None
+    tags: Optional[List[str]] = None
+    subject_name: Optional[str] = None
+    creator_name: Optional[str] = None
+    
+    class Config:
+        from_attributes = True
+
+
+class QuestionSearchRequest(BaseModel):
+    query: Optional[str] = None
+    subject_id: Optional[int] = None
+    topic: Optional[str] = None
+    type: Optional[QuestionType] = None
+    difficulty: Optional[DifficultyLevel] = None
+    tags: Optional[List[str]] = None
+    created_by: Optional[int] = None
+    is_active: Optional[bool] = True
+    limit: int = 20
+    offset: int = 0
+
+
+class QuestionSearchResponse(BaseModel):
+    questions: List[QuestionResponse]
     total: int
     page: int
-    per_page: int
-    total_pages: int
+    pages: int
+    has_next: bool
+    has_prev: bool
+
+
+# ============================================================================
+# FILE UPLOAD SCHEMAS (NEW FOR DAY 3)
+# ============================================================================
+
+
+class FileUploadResponse(BaseModel):
+    filename: str
+    file_size: int
+    processed_questions: int
+    successful_imports: int
+    failed_imports: int
+    errors: List[str]
+    success: bool
+
+
+class BatchQuestionCreate(BaseModel):
+    questions: List[QuestionCreate]
+    subject_id: int
+    overwrite_subject: bool = False
+
+
+class QuestionImportResult(BaseModel):
+    total_processed: int
+    successful_imports: int
+    failed_imports: int
+    errors: List[Dict[str, Any]]
+    imported_questions: List[QuestionResponse]
+
+
+# ============================================================================
+# PAGINATION SCHEMAS
+# ============================================================================
 
 
 class PaginationParams(BaseModel):
@@ -230,6 +349,15 @@ class PaginationParams(BaseModel):
         if v < 1 or v > 100:
             raise ValueError('Per page must be between 1 and 100')
         return v
+
+
+class UserListResponse(BaseModel):
+    """Response schema for user list with pagination"""
+    users: List[UserResponse]
+    total: int
+    page: int
+    per_page: int
+    total_pages: int
 
 
 # Forward reference resolution

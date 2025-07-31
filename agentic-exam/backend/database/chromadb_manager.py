@@ -9,7 +9,7 @@ from pathlib import Path
 
 import chromadb
 from chromadb.config import Settings
-# from chromadb.utils import embedding_functions  # Temporarily disabled
+from chromadb.utils import embedding_functions
 
 from backend.core.settings import get_settings
 from backend.core.state import Question, QuestionType, Difficulty
@@ -43,12 +43,12 @@ class ChromaDBManager:
                 )
             )
             
-            # Create or get collection without embedding function
-            # (temporarily disabled to avoid model download timeout)
+            # Create or get collection with embedding function
+            embedding_fn = embedding_functions.DefaultEmbeddingFunction()
             
             self.collection = self.client.get_or_create_collection(
                 name=self.collection_name,
-                # embedding_function=embedding_fn,  # Disabled for now
+                embedding_function=embedding_fn,
                 metadata={"description": "Agentic Exam System Question Bank"}
             )
             

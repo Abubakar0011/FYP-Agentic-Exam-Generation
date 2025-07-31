@@ -1,12 +1,12 @@
 """
 FastAPI main application for agentic exam system
-Day 1 & 2: Authentication, User Management, Departments, Subjects
+Day 2 + Day 3: Authentication, User Management & Question Management
 """
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from .routers import auth, users, departments, subjects
+from .routers import auth, users, departments, subjects, questions
 
 # Create FastAPI app
 app = FastAPI(
@@ -26,16 +26,17 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Include routers - Day 1 & 2 working components
+# Include routers
 app.include_router(auth.router, prefix="/api/v1", tags=["authentication"])
 app.include_router(users.router, prefix="/api/v1/users", tags=["users"])
 app.include_router(departments.router, prefix="/api/v1/departments", tags=["departments"])
 app.include_router(subjects.router, prefix="/api/v1/subjects", tags=["subjects"])
+app.include_router(questions.router, prefix="/api/v1/questions", tags=["questions"])  # NEW: Day 3
 
 
 @app.get("/")
 async def root():
-    return {"message": "Agentic Exam System API - Day 1 & 2 Foundation"}
+    return {"message": "Agentic Exam System API - Day 3: Question Management"}
 
 
 @app.get("/health")

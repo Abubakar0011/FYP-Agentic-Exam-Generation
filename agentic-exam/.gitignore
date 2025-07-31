@@ -1,0 +1,3 @@
+# Test databases
+test_*.db
+*.db
