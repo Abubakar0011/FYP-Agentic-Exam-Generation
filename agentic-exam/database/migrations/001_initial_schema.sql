@@ -8,14 +8,14 @@
 
 -- Insert initial system data
 INSERT INTO institutions (name, code, email, website) VALUES
-('University of Technology', 'UOT', 'admin@uot.edu', 'https://uot.edu');
+('University of Peshawar', 'UOP', 'admin@uop.edu.pk', 'https://uop.edu.pk');
 
 -- Get the institution ID for reference
 DO $$
 DECLARE
     inst_id INTEGER;
 BEGIN
-    SELECT id INTO inst_id FROM institutions WHERE code = 'UOT';
+    SELECT id INTO inst_id FROM institutions WHERE code = 'UOP';
     
     -- Insert default departments
     INSERT INTO departments (name, code, institution_id, description) VALUES
@@ -90,7 +90,7 @@ END $$;
 
 -- Create a default admin user (password: admin123 - should be changed in production)
 INSERT INTO users (email, password_hash, first_name, last_name, role, employee_id, is_active, email_verified) VALUES
-('admin@uot.edu', '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewKyNiOX6.k9.kOy', 'System', 'Administrator', 'admin', 'ADM001', true, true);
+('admin@uop.edu.pk', '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewKyNiOX6.k9.kOy', 'System', 'Administrator', 'admin', 'ADM001', true, true);
 
 -- Insert question categories for better organization
 DO $$

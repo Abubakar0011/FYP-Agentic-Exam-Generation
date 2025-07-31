@@ -189,10 +189,10 @@ class DatabaseInitializer:
                 
                 # Create test institution
                 institution = Institution(
-                    name="University of Technology",
-                    code="UOT",
-                    email="admin@uot.edu",
-                    website="https://uot.edu"
+                    name="University of Peshawar",
+                    code="UOP",
+                    email="admin@uop.edu.pk",
+                    website="https://uop.edu.pk"
                 )
                 session.add(institution)
                 session.flush()  # Get the ID
@@ -221,7 +221,7 @@ class DatabaseInitializer:
                 # Create default admin user
                 from passlib.hash import bcrypt
                 admin_user = User(
-                    email="admin@uot.edu",
+                    email="admin@uop.edu.pk",
                     password_hash=bcrypt.hash("admin123"),  # Change in production!
                     first_name="System",
                     last_name="Administrator",

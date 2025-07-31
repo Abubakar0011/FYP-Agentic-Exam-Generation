@@ -7,10 +7,10 @@ from decimal import Decimal
 
 from sqlalchemy import (
     Column, Integer, String, Text, Boolean, DateTime, Date,
-    ForeignKey, ARRAY, Enum, UniqueConstraint
+    ForeignKey, Enum, UniqueConstraint
 )
 from sqlalchemy.types import DECIMAL as SQLDecimal
-from sqlalchemy.dialects.postgresql import JSONB, INET
+from sqlalchemy import JSON
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 import enum
@@ -139,7 +139,7 @@ class UserSession(Base):
     user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"))
     token_hash = Column(String(255), nullable=False, index=True)
     device_info = Column(Text)
-    ip_address = Column(INET)
+    ip_address = Column(String(50))  # Store IP address as string
     expires_at = Column(DateTime, nullable=False, index=True)
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime, default=func.now())
@@ -244,8 +244,8 @@ class ExamSession(Base):
     max_score = Column(Integer)
     percentage = Column(SQLDecimal(5, 2))
     status = Column(String(20), default='in_progress')  # in_progress, submitted, graded, expired
-    session_data = Column(JSONB)  # Store exam state, answers, etc.
-    ip_address = Column(INET)
+    session_data = Column(JSON)  # Store exam state, answers, etc.
+    ip_address = Column(String(50))  # Store IP address as string
     browser_info = Column(Text)
     
     __table_args__ = (
@@ -317,7 +317,7 @@ class QuestionMetadata(Base):
     difficulty_level = Column(Enum(DifficultyLevel), default=DifficultyLevel.MEDIUM, index=True)
     marks = Column(Integer, default=1)
     estimated_time_minutes = Column(Integer, default=2)
-    tags = Column(ARRAY(String))  # Array of tags for filtering
+    tags = Column(JSON)  # JSON array of tags for filtering
     usage_count = Column(Integer, default=0)
     success_rate = Column(SQLDecimal(4, 2))  # Percentage of students who got it right
     is_active = Column(Boolean, default=True, index=True)

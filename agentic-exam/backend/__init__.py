@@ -8,8 +8,8 @@ Structure:
 - core/: Core workflow and state management
 - agents/: AI agents for exam generation
 - data/: Question banks and data management
-- api/: FastAPI endpoints (to be created)
-- database/: Database models and utilities (to be created)
+- api/: FastAPI endpoints
+- database/: Database models and utilities
 
 Main Components:
 1. Enhanced Workflow Manager - orchestrates exam generation
@@ -18,12 +18,8 @@ Main Components:
 4. University Composer - professional exam formatting
 """
 
-from backend.enhanced_workflow import EnhancedWorkflowManager
-from backend.core.workflow import WorkflowManager
-from backend.university_composer import UniversityExamComposer
+# Note: Imports removed to avoid circular dependency issues
+# Components should be imported directly where needed
 
-__all__ = [
-    'EnhancedWorkflowManager',    # Simple workflow manager
-    'WorkflowManager',            # LangGraph workflow manager
-    'UniversityExamComposer'
-]
+__version__ = "1.0.0"
+__all__ = []

@@ -15,6 +15,7 @@ sys.path.append(os.path.join(os.path.dirname(__file__), '../../..'))
 
 from backend.database.connection import DatabaseManager
 from backend.database.models import User, UserRole
+from backend.database.base import get_db
 from backend.auth.manager import AuthManager
 from backend.schemas import (
     UserLoginRequest,
@@ -36,7 +37,7 @@ security = HTTPBearer()
 async def register(
     user_data: UserRegisterRequest,
     request: Request,
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Register a new user"""
     
@@ -81,7 +82,9 @@ async def register(
         department_id=user_data.department_id,
         employee_id=user_data.employee_id,
         student_id=user_data.student_id,
-        phone=user_data.phone,
+        phone=getattr(user_data, 'phone', None),
+        address=getattr(user_data, 'address', None),
+        date_of_birth=getattr(user_data, 'date_of_birth', None),
         is_active=True,
         email_verified=False  # Email verification can be added later
     )
@@ -118,7 +121,7 @@ async def register(
 async def login(
     credentials: UserLoginRequest,
     request: Request,
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Authenticate user and return JWT tokens"""
     
@@ -164,7 +167,7 @@ async def login(
 @router.post("/refresh", response_model=TokenResponse)
 async def refresh_token(
     token_data: RefreshTokenRequest,
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Refresh access token using refresh token"""
     
@@ -215,7 +218,7 @@ async def refresh_token(
 @router.post("/logout", response_model=MessageResponse)
 async def logout(
     current_user: User = Depends(AuthManager.get_current_user),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Logout current user (invalidate current session)"""
     
@@ -229,7 +232,7 @@ async def logout(
 @router.post("/logout-all", response_model=MessageResponse)
 async def logout_all_devices(
     current_user: User = Depends(AuthManager.get_current_user),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Logout from all devices (invalidate all sessions)"""
     
@@ -242,7 +245,7 @@ async def logout_all_devices(
 async def change_password(
     password_data: PasswordChangeRequest,
     current_user: User = Depends(AuthManager.get_current_user),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Change user password"""
     

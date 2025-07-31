@@ -1,56 +1,54 @@
-# Core Libraries
+# Core Libraries for Agentic System
 langchain>=0.2.0
 langgraph>=0.1.0
 langgraph-checkpoint-sqlite>=1.0.0
-chromadb>=0.4.0
+chromadb==0.5.20
 redis>=5.0.0
 openai>=1.0.0
 groq>=0.1.0
 langchain-openai>=0.2.0
 langchain-groq>=0.1.0
-sentence-transformers >=2.2.0
+sentence-transformers>=2.2.0
 langchain-community>=0.2.0
 
-# Database & ORM (Day 1-2 Foundation)
-sqlalchemy>=2.0.0
-psycopg[binary]>=3.1.0
-alembic>=1.13.0
+# Database & ORM
+sqlalchemy==2.0.36
+alembic==1.14.0
 pydantic-settings>=2.0.0
 
-# Authentication & Security
-passlib[bcrypt]>=1.7.0
-python-jose[cryptography]>=3.3.0
-python-multipart>=0.0.6
+# Core FastAPI Framework
+fastapi==0.115.6
+uvicorn==0.34.0
 
-# FastAPI & Web Framework (Day 2)
-fastapi>=0.104.0
-uvicorn[standard]>=0.24.0
-email-validator>=2.0.0
+# Authentication & Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.2.1
+python-multipart==0.0.20
+
+# Data Processing
+pandas==2.3.1
+openpyxl==3.1.5
+
+# Validation
+pydantic==2.10.3
+email-validator==2.2.0
+
+# Environment & Configuration
+python-dotenv==1.0.1
+
+# Development & Testing
+pytest==8.3.4
+pytest-asyncio==0.24.0
 
 # Utilities
 click>=8.0.0
-python-dotenv>=1.0.0
-pydantic>=2.0.0
 tqdm>=4.0.0
 tenacity>=8.2.0
-sentence-transformers>=2.2.0
 huggingface_hub>=0.16.0
-
-# PDF/Reports
 reportlab>=4.0.0
-
-# Testing
-pytest>=7.0.0
-pytest-asyncio==0.23.5
-
 setuptools>=67.0.0
 
-# Frontend
-streamlit>=1.0.0
-fastapi>=0.100.0
-
+# Development Tools
 ipython
 matplotlib
-
-
-# -e .

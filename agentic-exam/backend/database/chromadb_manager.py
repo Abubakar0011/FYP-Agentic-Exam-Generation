@@ -9,7 +9,7 @@ from pathlib import Path
 
 import chromadb
 from chromadb.config import Settings
-from chromadb.utils import embedding_functions
+# from chromadb.utils import embedding_functions  # Temporarily disabled
 
 from backend.core.settings import get_settings
 from backend.core.state import Question, QuestionType, Difficulty
@@ -43,12 +43,12 @@ class ChromaDBManager:
                 )
             )
             
-            # Create or get collection with embedding function
-            embedding_fn = embedding_functions.DefaultEmbeddingFunction()
+            # Create or get collection without embedding function
+            # (temporarily disabled to avoid model download timeout)
             
             self.collection = self.client.get_or_create_collection(
                 name=self.collection_name,
-                embedding_function=embedding_fn,
+                # embedding_function=embedding_fn,  # Disabled for now
                 metadata={"description": "Agentic Exam System Question Bank"}
             )
             
@@ -338,43 +338,55 @@ class ChromaDBManager:
             return []
     
     def get_collection_stats(self) -> Dict[str, Any]:
-        """Get statistics about the question collection"""
+        """Get collection statistics"""
         try:
             total_count = self.collection.count()
-            
-            # Get all metadata for analysis
-            results = self.collection.get()
-            
-            # Analyze by subject
-            subjects = {}
-            question_types = {}
-            difficulties = {}
-            
-            for metadata in results['metadatas']:
-                # Count by subject
-                subject = metadata.get('subject', 'unknown')
-                subjects[subject] = subjects.get(subject, 0) + 1
-                
-                # Count by question type
-                q_type = metadata.get('question_type', 'unknown')
-                question_types[q_type] = question_types.get(q_type, 0) + 1
-                
-                # Count by difficulty
-                difficulty = metadata.get('difficulty', 'unknown')
-                difficulties[difficulty] = difficulties.get(difficulty, 0) + 1
-            
             return {
                 "total_questions": total_count,
-                "subjects": subjects,
-                "question_types": question_types,
-                "difficulties": difficulties,
                 "collection_name": self.collection_name,
                 "persist_directory": str(self.persist_directory)
             }
-            
         except Exception as e:
             logger.error(f"Failed to get collection stats: {e}")
             return {"error": str(e)}
+
+    def add_question_simple(self, question_id: str, question_text: str, metadata: Dict[str, Any]) -> bool:
+        """Simple add question method for Day 3 API"""
+        try:
+            self.collection.add(
+                documents=[question_text],
+                metadatas=[metadata],
+                ids=[question_id]
+            )
+            logger.info(f"Added question {question_id} to ChromaDB")
+            return True
+        except Exception as e:
+            logger.error(f"Failed to add question {question_id}: {str(e)}")
+            return False
+    
+    def update_question_simple(self, question_id: str, question_text: str, metadata: Dict[str, Any]) -> bool:
+        """Simple update question method for Day 3 API"""
+        try:
+            self.collection.update(
+                documents=[question_text],
+                metadatas=[metadata],
+                ids=[question_id]
+            )
+            logger.info(f"Updated question {question_id} in ChromaDB")
+            return True
+        except Exception as e:
+            logger.error(f"Failed to update question {question_id}: {str(e)}")
+            return False
+    
+    def delete_question_simple(self, question_id: str) -> bool:
+        """Simple delete question method for Day 3 API"""
+        try:
+            self.collection.delete(ids=[question_id])
+            logger.info(f"Deleted question {question_id} from ChromaDB")
+            return True
+        except Exception as e:
+            logger.error(f"Failed to delete question {question_id}: {str(e)}")
+            return False
     
     def reset_collection(self) -> bool:
         """Reset the entire collection (use with caution!)"""

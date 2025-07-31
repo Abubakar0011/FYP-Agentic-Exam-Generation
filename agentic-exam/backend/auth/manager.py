@@ -11,7 +11,7 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 
 from ..core.settings import settings
-from ..database.connection import DatabaseManager
+from ..database.base import get_db
 from ..database.models import User, UserSession, UserRole
 
 
@@ -122,7 +122,7 @@ class AuthManager:
     @staticmethod
     def get_current_user(
         credentials: HTTPAuthorizationCredentials = Depends(security),
-        db: Session = Depends(DatabaseManager.get_session)
+        db: Session = Depends(get_db)
     ) -> User:
         """Get current authenticated user"""
         token = credentials.credentials

@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.orm import Session
 
 from ...database.connection import DatabaseManager
+from ...database.base import get_db
 from ...database.models import User, UserRole, Subject, Department
 from ...auth.manager import AuthManager, require_teacher
 from ...schemas import (
@@ -27,7 +28,7 @@ async def get_subjects(
     is_active: Optional[bool] = Query(None),
     created_by: Optional[int] = Query(None),
     current_user: User = Depends(AuthManager.get_current_user),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Get list of subjects"""
     
@@ -56,7 +57,7 @@ async def get_subjects(
 async def create_subject(
     subject_data: SubjectCreate,
     current_user: User = Depends(require_teacher),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Create a new subject (teacher/admin only)"""
     
@@ -111,7 +112,7 @@ async def create_subject(
 async def get_subject(
     subject_id: int,
     current_user: User = Depends(AuthManager.get_current_user),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Get subject by ID with details"""
     
@@ -170,7 +171,7 @@ async def update_subject(
     subject_id: int,
     subject_data: SubjectUpdate,
     current_user: User = Depends(require_teacher),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Update subject (creator/admin only)"""
     
@@ -204,7 +205,7 @@ async def update_subject(
 async def delete_subject(
     subject_id: int,
     current_user: User = Depends(require_teacher),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Delete subject (creator/admin only)"""
     
@@ -234,7 +235,7 @@ async def delete_subject(
 async def activate_subject(
     subject_id: int,
     current_user: User = Depends(require_teacher),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Activate subject (creator/admin only)"""
     
@@ -264,7 +265,7 @@ async def get_subjects_by_department(
     department_id: int,
     is_active: Optional[bool] = Query(None),
     current_user: User = Depends(AuthManager.get_current_user),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Get subjects by department"""
     

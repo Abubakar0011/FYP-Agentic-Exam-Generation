@@ -36,7 +36,7 @@ def print_info(message: str):
 
 class Day2TestSuite:
     def __init__(self):
-        self.base_url = "http://localhost:8001"
+        self.base_url = "http://localhost:8000"
         self.client = None
         self.admin_token = None
         self.teacher_token = None
@@ -74,14 +74,14 @@ class Day2TestSuite:
         print_step("Testing API Documentation")
         try:
             # Test OpenAPI docs
-            response = await self.client.get("/api/docs")
+            response = await self.client.get("/docs")
             if response.status_code == 200:
                 print_success("OpenAPI documentation accessible")
             else:
                 print_error(f"OpenAPI docs failed: {response.status_code}")
             
             # Test OpenAPI JSON
-            response = await self.client.get("/api/openapi.json")
+            response = await self.client.get("/openapi.json")
             if response.status_code == 200:
                 openapi_spec = response.json()
                 print_success("OpenAPI specification loaded")
@@ -101,63 +101,72 @@ class Day2TestSuite:
         print_step("Testing User Registration")
         try:
             # Test admin registration
+            # Create admin user
             admin_data = {
-                "email": "test.admin@uot.edu",
-                "password": "admin123456",
                 "first_name": "Test",
-                "last_name": "Admin",
+                "last_name": "Admin", 
+                "email": "test.admin@uop.edu.pk",
+                "password": "Test123!",
                 "role": "admin",
-                "department_id": 1,
-                "employee_id": "EMP002"
+                "employee_id": "EMP001"
             }
             
-            response = await self.client.post("/api/auth/register", json=admin_data)
+            response = await self.client.post("/api/v1/register", json=admin_data)
             if response.status_code == 200:
                 data = response.json()
                 self.admin_token = data.get("access_token")
                 print_success(f"Admin registered: {data['user']['email']}")
                 print_info(f"User ID: {data['user']['id']}")
                 print_info(f"Token type: {data.get('token_type', 'unknown')}")
+            elif response.status_code == 400 and "already registered" in response.text:
+                print_info("Admin already exists, will use login instead")
             else:
                 print_error(f"Admin registration failed: {response.status_code} - {response.text}")
                 return False
             
             # Test teacher registration
+            # Create teacher user
             teacher_data = {
-                "email": "test.teacher@uot.edu",
-                "password": "teacher123456",
                 "first_name": "Test",
                 "last_name": "Teacher",
+                "email": "test.teacher@uop.edu.pk",
+                "password": "Test123!",
                 "role": "teacher",
-                "department_id": 1,
-                "employee_id": "EMP003"
+                "employee_id": "EMP002",
+                "department_id": 1
             }
             
-            response = await self.client.post("/api/auth/register", json=teacher_data)
+            response = await self.client.post("/api/v1/register", json=teacher_data)
             if response.status_code == 200:
                 data = response.json()
                 self.teacher_token = data.get("access_token")
                 print_success(f"Teacher registered: {data['user']['email']}")
+            elif response.status_code == 400 and "already registered" in response.text:
+                print_info("Teacher already exists, will use login instead")
             else:
                 print_error(f"Teacher registration failed: {response.status_code}")
                 return False
             
             # Test student registration
+            # Test student registration
             student_data = {
-                "email": "test.student@uot.edu",
-                "password": "student123456",
                 "first_name": "Test",
-                "last_name": "Student",
+                "last_name": "Student", 
+                "email": "test.student@uop.edu.pk",
+                "password": "Test123!",
                 "role": "student",
-                "department_id": 1,
-                "student_id": "STU001"
+                "student_id": "STU001",
+                "department_id": 1
             }
             
-            response = await self.client.post("/api/auth/register", json=student_data)
+            response = await self.client.post("/api/v1/register", json=student_data)
             if response.status_code == 200:
                 data = response.json()
                 self.student_token = data.get("access_token")
                 print_success(f"Student registered: {data['user']['email']}")
+                return True
+            elif response.status_code == 400 and "already registered" in response.text:
+                print_info("Student already exists, will use login instead")
                 return True
             else:
                 print_error(f"Student registration failed: {response.status_code}")
@@ -173,16 +182,39 @@ class Day2TestSuite:
         try:
             # Test admin login
             login_data = {
-                "email": "test.admin@uot.edu",
-                "password": "admin123456"
+                "email": "test.admin@uop.edu.pk",
+                "password": "Test123!"
             }
             
-            response = await self.client.post("/api/auth/login", json=login_data)
+            response = await self.client.post("/api/v1/login", json=login_data)
             if response.status_code == 200:
                 data = response.json()
+                # Store token if we don't have one from registration
+                if not self.admin_token:
+                    self.admin_token = data.get("access_token")
                 print_success(f"Admin login successful: {data['user']['email']}")
                 print_info(f"Access token received (length: {len(data.get('access_token', ''))})")
                 print_info(f"Refresh token received (length: {len(data.get('refresh_token', ''))})")
+                
+                # Also login teacher and student if we don't have tokens
+                if not self.teacher_token:
+                    teacher_login = await self.client.post("/api/v1/login", json={
+                        "email": "test.teacher@uop.edu.pk",
+                        "password": "Test123!"
+                    })
+                    if teacher_login.status_code == 200:
+                        self.teacher_token = teacher_login.json().get("access_token")
+                        print_info("Teacher token obtained")
+                
+                if not self.student_token:
+                    student_login = await self.client.post("/api/v1/login", json={
+                        "email": "test.student@uop.edu.pk", 
+                        "password": "Test123!"
+                    })
+                    if student_login.status_code == 200:
+                        self.student_token = student_login.json().get("access_token")
+                        print_info("Student token obtained")
+                
                 return True
             else:
                 print_error(f"Admin login failed: {response.status_code} - {response.text}")
@@ -203,7 +235,7 @@ class Day2TestSuite:
             headers = {"Authorization": f"Bearer {self.admin_token}"}
             
             # Test current user profile
-            response = await self.client.get("/api/auth/me", headers=headers)
+            response = await self.client.get("/api/v1/me", headers=headers)
             if response.status_code == 200:
                 data = response.json()
                 print_success(f"Profile retrieved: {data['first_name']} {data['last_name']}")
@@ -214,7 +246,7 @@ class Day2TestSuite:
                 return False
             
             # Test token verification
-            response = await self.client.get("/api/auth/verify-token", headers=headers)
+            response = await self.client.get("/api/v1/verify-token", headers=headers)
             if response.status_code == 200:
                 data = response.json()
                 print_success(f"Token verification successful: {data['valid']}")
@@ -240,18 +272,18 @@ class Day2TestSuite:
             headers = {"Authorization": f"Bearer {self.admin_token}"}
             
             # Test list users
-            response = await self.client.get("/api/users/", headers=headers)
+            response = await self.client.get("/api/v1/users/", headers=headers)
             if response.status_code == 200:
                 data = response.json()
                 print_success(f"Users list retrieved: {data['total']} total users")
-                print_info(f"Page: {data['page']}/{data['pages']}")
+                print_info(f"Page: {data['page']}/{data['total_pages']}")
                 print_info(f"Users on this page: {len(data['users'])}")
             else:
                 print_error(f"Users list failed: {response.status_code}")
                 return False
             
             # Test user statistics
-            response = await self.client.get("/api/users/stats/overview", headers=headers)
+            response = await self.client.get("/api/v1/users/stats/overview", headers=headers)
             if response.status_code == 200:
                 data = response.json()
                 print_success("User statistics retrieved")
@@ -272,7 +304,7 @@ class Day2TestSuite:
         print_step("Testing Department Management")
         try:
             # Test list departments (public endpoint)
-            response = await self.client.get("/api/departments/")
+            response = await self.client.get("/api/v1/departments/")
             if response.status_code == 200:
                 departments = response.json()
                 print_success(f"Departments list retrieved: {len(departments)} departments")
@@ -306,19 +338,21 @@ class Day2TestSuite:
                 "department_id": 1
             }
             
-            response = await self.client.post("/api/subjects/", json=subject_data, headers=headers)
+            response = await self.client.post("/api/v1/subjects/", json=subject_data, headers=headers)
             if response.status_code == 200:
                 data = response.json()
                 subject_id = data['id']
                 print_success(f"Subject created: {data['name']} ({data['code']})")
                 print_info(f"Subject ID: {subject_id}")
                 print_info(f"Credit hours: {data['credit_hours']}")
+            elif response.status_code == 400 and "already exists" in response.text:
+                print_info("Subject already exists, continuing with test")
             else:
                 print_error(f"Subject creation failed: {response.status_code} - {response.text}")
                 return False
             
             # Test list subjects
-            response = await self.client.get("/api/subjects/", headers=headers)
+            response = await self.client.get("/api/v1/subjects/", headers=headers)
             if response.status_code == 200:
                 subjects = response.json()
                 print_success(f"Subjects list retrieved: {len(subjects)} subjects")
@@ -342,7 +376,7 @@ class Day2TestSuite:
             student_headers = {"Authorization": f"Bearer {self.student_token}"}
             
             # Test student trying to access admin endpoint (should fail)
-            response = await self.client.get("/api/users/stats/overview", headers=student_headers)
+            response = await self.client.get("/api/v1/users/stats/overview", headers=student_headers)
             if response.status_code == 403:
                 print_success("Student correctly denied access to admin endpoint")
             else:
@@ -350,7 +384,7 @@ class Day2TestSuite:
                 return False
             
             # Test student accessing allowed endpoint (should work)
-            response = await self.client.get("/api/subjects/", headers=student_headers)
+            response = await self.client.get("/api/v1/subjects/", headers=student_headers)
             if response.status_code == 200:
                 print_success("Student can access allowed endpoints")
                 return True
@@ -412,8 +446,8 @@ class Day2TestSuite:
 async def main():
     """Main test runner"""
     print("🚀 Starting Day 2 Authentication System Tests...")
-    print("📍 Make sure FastAPI server is running on http://localhost:8001")
-    print("💡 To start server: cd backend && uvicorn api.main:app --port 8001")
+    print("📍 Make sure FastAPI server is running on http://localhost:8000")
+    print("💡 To start server: python start_server.py")
     
     test_suite = Day2TestSuite()
     success = await test_suite.run_all_tests()

@@ -99,7 +99,7 @@ CREATE TABLE system_settings (
 
 -- Insert basic institution data
 INSERT INTO institutions (name, code, address, established_date) VALUES 
-('University of Technology', 'UOT', '123 Tech Street, Tech City', '1990-01-01');
+('University of Peshawar', 'UOP', 'University Road, Peshawar, KPK, Pakistan', '1950-10-01');
 
 -- Insert basic department data
 INSERT INTO departments (name, code, institution_id) VALUES
@@ -121,4 +121,4 @@ INSERT INTO system_settings (key, value, description) VALUES
 
 -- Add admin user
 INSERT INTO users (username, email, password_hash, first_name, last_name, role, employee_id, department_id) VALUES
-('admin', 'admin@uot.edu', 'hashed_password_here', 'System', 'Administrator', 'admin', 'EMP001', 1);
+('admin', 'admin@uop.edu.pk', 'hashed_password_here', 'System', 'Administrator', 'admin', 'EMP001', 1);

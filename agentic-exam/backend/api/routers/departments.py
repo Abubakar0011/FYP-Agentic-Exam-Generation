@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import func
 
 from ...database.connection import DatabaseManager
+from ...database.base import get_db
 from ...database.models import User, UserRole, Department, Institution
 from ...auth.manager import require_admin, require_department_head
 from ...schemas import (
@@ -26,7 +27,7 @@ router = APIRouter()
 async def get_departments(
     institution_id: Optional[int] = Query(None),
     is_active: Optional[bool] = Query(None),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Get list of departments"""
     
@@ -46,7 +47,7 @@ async def get_departments(
 async def create_department(
     department_data: DepartmentCreate,
     current_user: User = Depends(require_admin),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Create a new department (admin only)"""
     
@@ -107,7 +108,7 @@ async def create_department(
 @router.get("/{department_id}", response_model=DepartmentWithUsersResponse)
 async def get_department(
     department_id: int,
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Get department by ID with user count"""
     
@@ -150,7 +151,7 @@ async def update_department(
     department_id: int,
     department_data: DepartmentUpdate,
     current_user: User = Depends(require_admin),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Update department (admin only)"""
     
@@ -194,7 +195,7 @@ async def update_department(
 async def delete_department(
     department_id: int,
     current_user: User = Depends(require_admin),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Delete department (admin only)"""
     
@@ -229,7 +230,7 @@ async def delete_department(
 async def activate_department(
     department_id: int,
     current_user: User = Depends(require_admin),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Activate department (admin only)"""
     
@@ -252,7 +253,7 @@ async def activate_department(
 async def get_department_stats(
     department_id: int,
     current_user: User = Depends(require_department_head),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Get department statistics"""
     

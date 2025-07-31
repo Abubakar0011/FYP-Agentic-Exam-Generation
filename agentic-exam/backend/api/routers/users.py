@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import func
 
 from ...database.connection import DatabaseManager
+from ...database.base import get_db
 from ...database.models import User, UserRole, Department
 from ...auth.manager import AuthManager, require_admin, require_teacher
 from ...schemas import (
@@ -32,7 +33,7 @@ async def get_users(
     search: Optional[str] = Query(None),
     is_active: Optional[bool] = Query(None),
     current_user: User = Depends(require_teacher),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Get list of users with filtering and pagination"""
     
@@ -73,7 +74,7 @@ async def get_users(
         total=total,
         page=page,
         per_page=per_page,
-        pages=pages
+        total_pages=pages
     )
 
 
@@ -81,7 +82,7 @@ async def get_users(
 async def create_user(
     user_data: UserCreate,
     current_user: User = Depends(require_admin),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Create a new user (admin only)"""
     
@@ -146,7 +147,7 @@ async def create_user(
 async def get_user(
     user_id: int,
     current_user: User = Depends(AuthManager.get_current_user),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Get user by ID"""
     
@@ -173,7 +174,7 @@ async def update_user(
     user_id: int,
     user_data: UserUpdate,
     current_user: User = Depends(AuthManager.get_current_user),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Update user"""
     
@@ -206,7 +207,7 @@ async def update_user(
 async def delete_user(
     user_id: int,
     current_user: User = Depends(require_admin),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Delete user (admin only)"""
     
@@ -235,7 +236,7 @@ async def delete_user(
 async def activate_user(
     user_id: int,
     current_user: User = Depends(require_admin),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Activate user (admin only)"""
     
@@ -259,7 +260,7 @@ async def get_users_by_department(
     per_page: int = Query(20, ge=1, le=100),
     role: Optional[UserRole] = Query(None),
     current_user: User = Depends(require_teacher),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Get users by department"""
     
@@ -291,14 +292,14 @@ async def get_users_by_department(
         total=total,
         page=page,
         per_page=per_page,
-        pages=pages
+        total_pages=pages
     )
 
 
 @router.get("/stats/overview")
 async def get_user_stats(
     current_user: User = Depends(require_admin),
-    db: Session = Depends(DatabaseManager.get_session)
+    db: Session = Depends(get_db)
 ):
     """Get user statistics overview (admin only)"""
     

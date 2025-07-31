@@ -31,7 +31,7 @@ def test_cs_exam_generation():
             "subject": "Computer Science",
             "exam_duration": 180,  # 3 hours
             "total_marks": 100,
-            "university": "University of Technology",
+                        "university": "University of Peshawar",
             "course_code": "CS-101",
             "semester": "Fall 2024",
             "parts": [

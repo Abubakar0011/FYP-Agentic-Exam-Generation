@@ -41,13 +41,17 @@ class Settings(BaseSettings):
         default=30,
         env="ACCESS_TOKEN_EXPIRE_MINUTES"
     )
+    refresh_token_expire_days: int = Field(
+        default=7,
+        env="REFRESH_TOKEN_EXPIRE_DAYS"
+    )
     
     # Institution
     institution_name: str = Field(
-        default="University of Technology",
+        default="University of Peshawar",
         env="INSTITUTION_NAME"
     )
-    institution_code: str = Field(default="UOT", env="INSTITUTION_CODE")
+    institution_code: str = Field(default="UOP", env="INSTITUTION_CODE")
     
     # File Upload
     max_file_size: int = Field(default=10485760, env="MAX_FILE_SIZE")  # 10MB
@@ -69,6 +73,19 @@ class Settings(BaseSettings):
         default=5,
         env="MIN_QUESTIONS_PER_EXAM"
     )
+    
+    # AI API Keys
+    openai_api_key: str = Field(default="", env="OPENAI_API_KEY")
+    groq_api_key: str = Field(default="", env="GROQ_API_KEY")
+    langchain_api_key: str = Field(default="", env="LANGCHAIN_API_KEY")
+    hugging_face_token: str = Field(default="", env="HUGGING_FACE_TOKEN")
+    
+    # External Services
+    redis_url: str = Field(default="redis://localhost:6379", env="REDIS_URL")
+    chroma_db_url: str = Field(default="http://localhost:8000", env="CHROMA_DB_URL")
+    
+    # Additional Exam Settings
+    max_questions: int = Field(default=50, env="MAX_QUESTIONS")
     
     # Paths
     @property

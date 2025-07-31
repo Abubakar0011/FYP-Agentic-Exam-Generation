@@ -41,7 +41,7 @@
 9. **enrollments** - Student course enrollments
 
 ### Sample Data Initialized
-- **Institution**: University of Technology (UOT)
+- **Institution**: University of Peshawar (UOP)
 - **Departments**: CS, IT, SE, DS, CYB, MATH
 - **Admin User**: System Administrator account
 - **System Settings**: Core application configurations

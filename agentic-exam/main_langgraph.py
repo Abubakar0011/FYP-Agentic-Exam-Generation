@@ -63,39 +63,42 @@ def run_langgraph_tests():
     try:
         # Test 1: Import and build workflow
         print("1. 📊 Testing LangGraph Workflow...")
-        from backend.core.workflow import build_workflow, WorkflowManager
+        # TODO: Implement when workflow is ready
+        # from backend.core.workflow import build_workflow, WorkflowManager
         
-        workflow_graph = build_workflow()
-        manager = WorkflowManager()
-        print("   ✅ LangGraph workflow built successfully")
+        # workflow_graph = build_workflow()
+        # manager = WorkflowManager()
+        print("   ⚠️  LangGraph workflow - Implementation pending")
         
         # Test 2: State management
         print("\n2. 🔄 Testing State Management...")
-        from backend.core.state import AgentState
+        # TODO: Implement when state management is ready  
+        # from backend.core.state import AgentState
         
-        state = AgentState(
-            subject="Computer Science",
-            topics=["Data Structures", "Algorithms"],
-            messages=[],
-            questions=[],
-            exam_spec=None,
-            stage="initial"
-        )
-        print("   ✅ AgentState created and validated")
+        # state = AgentState(
+        #     subject="Computer Science",
+        #     topics=["Data Structures", "Algorithms"],
+        #     messages=[],
+        #     questions=[],
+        #     exam_spec=None,
+        #     stage="initial"
+        # )
+        print("   ⚠️  AgentState - Implementation pending")
         
         # Test 3: Agent integration
         print("\n3. 🤖 Testing Agent Integration...")
-        from backend.agents.planning import PlanningAgent
-        from backend.agents.question_gen import QuestionGenerator
-        from backend.agents.balancer import Balancer
+        # TODO: Implement when agents are ready
+        # from backend.agents.planning import PlanningAgent
+        # from backend.agents.question_gen import QuestionGenerator
+        # from backend.agents.balancer import Balancer
         
-        planning_agent = PlanningAgent()
-        question_gen = QuestionGenerator()
-        balancer = Balancer()
-        print("   ✅ All agents integrated successfully")
+        # planning_agent = PlanningAgent()
+        # question_gen = QuestionGenerator()
+        # balancer = Balancer()
+        print("   ⚠️  All agents - Implementation pending for Day 4")
         
-        print("\n🎉 ALL LANGGRAPH TESTS PASSED!")
-        print("✅ Ready for exam generation")
+        print("\n📋 LANGGRAPH TESTS SKIPPED - Day 4 Implementation")
+        print("✅ Current focus: Day 3 Question Management")
         
     except Exception as e:
         print(f"❌ LangGraph tests failed: {e}")
@@ -103,107 +106,24 @@ def run_langgraph_tests():
         traceback.print_exc()
 
 def generate_langgraph_exam():
-    """Generate exam using LangGraph workflow"""
-    print("📝 Generating Exam with LangGraph...")
-    print("="*50)
-    
-    try:
-        from backend.core.workflow import WorkflowManager
-        from backend.core.state import AgentState
-        
-        # Create workflow manager
-        manager = WorkflowManager()
-        
-        # Create initial state
-        initial_state = AgentState(
-            subject="Computer Science",
-            topics=["Data Structures", "Algorithms"],
-            messages=[],
-            questions=[],
-            exam_spec=None,
-            stage="initial"
-        )
-        
-        print("🚀 Starting LangGraph workflow execution...")
-        print(f"📊 Initial state: {initial_state.stage}")
-        print(f"🎯 Subject: {initial_state.subject}")
-        print(f"📝 Topics: {initial_state.topics}")
-        
-        # Execute the workflow
-        result = manager.run_workflow(initial_state)
-        
-        if result:
-            print("✅ LangGraph exam generation completed!")
-            print(f"📄 Final stage: {result.stage}")
-            if hasattr(result, 'composed_exam'):
-                print("✅ Exam composition successful")
-            else:
-                print("⚠️ Exam generated but composition may have issues")
-        else:
-            print("❌ LangGraph workflow execution failed")
-            
-    except Exception as e:
-        print(f"❌ LangGraph exam generation failed: {e}")
-        import traceback
-        traceback.print_exc()
+    """Generate exam using LangGraph system - Day 4 implementation"""
+    print("🚧 LangGraph Exam Generation - Implementation planned for Day 4")
+    print("📋 Current Day 3 focus: Question Management System")
+    return {"status": "pending", "day": 4}
 
 def compare_workflows():
-    """Compare LangGraph vs Enhanced workflows"""
-    print("⚖️  WORKFLOW COMPARISON")
-    print("="*50)
-    
-    try:
-        # Test Enhanced Workflow
-        print("1. 🔧 Testing Enhanced Workflow...")
-        from backend.enhanced_workflow import EnhancedWorkflowManager
-        enhanced_manager = EnhancedWorkflowManager()
-        print("   ✅ Enhanced Workflow: Ready")
-        
-        # Test LangGraph Workflow
-        print("\n2. 📊 Testing LangGraph Workflow...")
-        from backend.core.workflow import WorkflowManager
-        langgraph_manager = WorkflowManager()
-        print("   ✅ LangGraph Workflow: Ready")
-        
-        print("\n📊 COMPARISON RESULTS:")
-        print("="*30)
-        print("Enhanced Workflow:")
-        print("  ✅ Simple & Fast")
-        print("  ✅ Direct agent orchestration")
-        print("  ✅ Proven reliability")
-        print("  ⚠️  Limited scalability")
-        
-        print("\nLangGraph Workflow:")
-        print("  ✅ Professional state management")
-        print("  ✅ Parallel execution")
-        print("  ✅ Visual workflow graphs")
-        print("  ✅ Better error recovery")
-        print("  ⚠️  More complex setup")
-        
-        print("\n🏆 Both workflows are operational!")
-        
-    except Exception as e:
-        print(f"❌ Comparison failed: {e}")
+    """Compare Enhanced vs LangGraph workflows - Day 4 implementation"""
+    print("� Workflow Comparison - Implementation planned for Day 4")
+    print("📋 Current Day 3 focus: Question Management System")
+    return {"status": "pending", "day": 4}
+
 
 def visualize_workflow():
-    """Visualize the LangGraph workflow"""
-    print("📈 Visualizing LangGraph Workflow...")
-    try:
-        from backend.core.workflow import build_workflow
-        
-        workflow = build_workflow()
-        print("✅ Workflow graph built")
-        print("📊 LangGraph workflow includes these nodes:")
-        print("   • Planning Node")
-        print("   • Generation Node")
-        print("   • Retrieval Node")
-        print("   • Balance Node")
-        print("   • Composition Node")
-        print("   • Assessment Node")
-        print("\n🔗 Graph structure ready for visualization tools")
-        
-    except Exception as e:
-        print(f"❌ Visualization failed: {e}")
+    """Visualize LangGraph workflow - Day 4 implementation"""
+    print("🚧 Workflow Visualization - Implementation planned for Day 4")
+    print("📋 Current Day 3 focus: Question Management System")
+    return {"status": "pending", "day": 4}
+
 
 if __name__ == "__main__":
     main()

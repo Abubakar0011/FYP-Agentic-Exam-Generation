@@ -2,25 +2,24 @@
 Pydantic schemas for authentication and user management
 """
 from datetime import datetime, date
-from typing import Optional, List
+from typing import Optional, List, Dict, Any
 from pydantic import BaseModel, EmailStr, validator
 from enum import Enum
 
 from ..database.models import UserRole
 
 
-# =====================================================
-# AUTH SCHEMAS
-# =====================================================
+# ============================================================================
+# AUTHENTICATION & USER SCHEMAS
+# ============================================================================
+
 
 class UserLoginRequest(BaseModel):
-    """User login request schema"""
     email: EmailStr
     password: str
 
 
 class UserRegisterRequest(BaseModel):
-    """User registration request schema"""
     email: EmailStr
     password: str
     first_name: str
@@ -30,44 +29,66 @@ class UserRegisterRequest(BaseModel):
     employee_id: Optional[str] = None
     student_id: Optional[str] = None
     phone: Optional[str] = None
-    
-    @validator('password')
-    def validate_password(cls, v):
-        if len(v) < 8:
-            raise ValueError('Password must be at least 8 characters long')
-        return v
+    address: Optional[str] = None
+    date_of_birth: Optional[date] = None
     
     @validator('employee_id')
     def validate_employee_id(cls, v, values):
         role = values.get('role')
-        if role in [UserRole.TEACHER, UserRole.ADMIN, UserRole.DEPARTMENT_HEAD]:
-            if not v:
-                raise ValueError('Employee ID is required for staff roles')
+        if role in [UserRole.ADMIN, UserRole.TEACHER] and not v:
+            raise ValueError(
+                'Employee ID required for admin and teacher roles'
+            )
         return v
     
     @validator('student_id')
     def validate_student_id(cls, v, values):
         role = values.get('role')
-        if role == UserRole.STUDENT:
-            if not v:
-                raise ValueError('Student ID is required for student role')
+        if role == UserRole.STUDENT and not v:
+            raise ValueError('Student ID required for student role')
         return v
 
 
-class PasswordChangeRequest(BaseModel):
-    """Password change request schema"""
-    current_password: str
-    new_password: str
+# ============================================================================
+# DEPARTMENT SCHEMAS (Day 2 - MISSING)
+# ============================================================================
+
+
+class DepartmentBase(BaseModel):
+    name: str
+    code: str
+    description: Optional[str] = None
+
+
+class DepartmentCreateRequest(DepartmentBase):
+    pass
+
+
+class DepartmentUpdateRequest(BaseModel):
+    name: Optional[str] = None
+    code: Optional[str] = None
+    description: Optional[str] = None
+
+
+class DepartmentResponse(DepartmentBase):
+    id: int
+    created_at: datetime
     
-    @validator('new_password')
-    def validate_new_password(cls, v):
-        if len(v) < 8:
-            raise ValueError('Password must be at least 8 characters long')
-        return v
+    class Config:
+        from_attributes = True
+
+
+class DepartmentWithUsersResponse(DepartmentResponse):
+    users: List['UserResponse'] = []
+    total_users: int = 0
+
+
+# Aliases for compatibility
+DepartmentCreate = DepartmentCreateRequest
+DepartmentUpdate = DepartmentUpdateRequest
 
 
 class TokenResponse(BaseModel):
-    """JWT token response schema"""
     access_token: str
     refresh_token: str
     token_type: str = "bearer"
@@ -76,154 +97,90 @@ class TokenResponse(BaseModel):
 
 
 class RefreshTokenRequest(BaseModel):
-    """Refresh token request schema"""
     refresh_token: str
 
 
-# =====================================================
-# USER SCHEMAS
-# =====================================================
-
-class UserBase(BaseModel):
-    """Base user schema"""
-    email: EmailStr
-    first_name: str
-    last_name: str
-    role: UserRole
-    department_id: Optional[int] = None
-    employee_id: Optional[str] = None
-    student_id: Optional[str] = None
-    phone: Optional[str] = None
-    profile_picture_url: Optional[str] = None
-    address: Optional[str] = None
-    date_of_birth: Optional[date] = None
-
-
-class UserCreate(UserBase):
-    """User creation schema"""
-    password: str
+class PasswordChangeRequest(BaseModel):
+    current_password: str
+    new_password: str
+    confirm_password: str
     
-    @validator('password')
-    def validate_password(cls, v):
-        if len(v) < 8:
-            raise ValueError('Password must be at least 8 characters long')
+    @validator('confirm_password')
+    def passwords_match(cls, v, values):
+        if 'new_password' in values and v != values['new_password']:
+            raise ValueError('Passwords do not match')
         return v
 
 
-class UserUpdate(BaseModel):
-    """User update schema"""
-    first_name: Optional[str] = None
-    last_name: Optional[str] = None
-    phone: Optional[str] = None
-    profile_picture_url: Optional[str] = None
-    address: Optional[str] = None
-    date_of_birth: Optional[date] = None
-    department_id: Optional[int] = None
-    is_active: Optional[bool] = None
+class MessageResponse(BaseModel):
+    message: str
+    success: bool = True
 
 
 class UserResponse(BaseModel):
-    """User response schema"""
     id: int
-    email: EmailStr
+    email: str
     first_name: str
     last_name: str
-    full_name: str
-    display_id: str
+    role: UserRole
+    department_id: Optional[int]
+    employee_id: Optional[str]
+    student_id: Optional[str]
+    is_active: bool
+    created_at: datetime
+    last_login: Optional[datetime]
+    
+    class Config:
+        from_attributes = True
+
+
+class UserCreate(BaseModel):
+    email: EmailStr
+    password: str
+    first_name: str
+    last_name: str
     role: UserRole
     department_id: Optional[int] = None
     employee_id: Optional[str] = None
     student_id: Optional[str] = None
-    phone: Optional[str] = None
-    profile_picture_url: Optional[str] = None
-    address: Optional[str] = None
-    date_of_birth: Optional[date] = None
-    is_active: bool
-    email_verified: bool
-    last_login: Optional[datetime] = None
-    created_at: datetime
-    updated_at: datetime
-    
-    class Config:
-        from_attributes = True
 
 
-class UserListResponse(BaseModel):
-    """User list response schema"""
-    users: List[UserResponse]
-    total: int
-    page: int
-    per_page: int
-    pages: int
-
-
-# =====================================================
-# DEPARTMENT SCHEMAS
-# =====================================================
-
-class DepartmentBase(BaseModel):
-    """Base department schema"""
-    name: str
-    code: str
-    description: Optional[str] = None
-
-
-class DepartmentCreate(DepartmentBase):
-    """Department creation schema"""
-    institution_id: int
-    head_of_department: Optional[int] = None
-
-
-class DepartmentUpdate(BaseModel):
-    """Department update schema"""
-    name: Optional[str] = None
-    code: Optional[str] = None
-    description: Optional[str] = None
-    head_of_department: Optional[int] = None
+class UserUpdate(BaseModel):
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None
+    department_id: Optional[int] = None
+    employee_id: Optional[str] = None
     is_active: Optional[bool] = None
 
 
-class DepartmentResponse(BaseModel):
-    """Department response schema"""
-    id: int
-    name: str
-    code: str
-    description: Optional[str] = None
-    institution_id: int
-    head_of_department: Optional[int] = None
-    is_active: bool
-    created_at: datetime
-    updated_at: datetime
-    
-    class Config:
-        from_attributes = True
+class UserLogin(BaseModel):
+    email: str
+    password: str
 
 
-class DepartmentWithUsersResponse(DepartmentResponse):
-    """Department response with users"""
-    user_count: int
-    head: Optional[UserResponse] = None
+class Token(BaseModel):
+    access_token: str
+    token_type: str
 
 
-# =====================================================
+# ============================================================================
 # SUBJECT SCHEMAS
-# =====================================================
+# ============================================================================
+
 
 class SubjectBase(BaseModel):
-    """Base subject schema"""
     name: str
     code: str
     description: Optional[str] = None
-    credit_hours: int = 3
-
-
-class SubjectCreate(SubjectBase):
-    """Subject creation schema"""
+    credit_hours: Optional[int] = None
     department_id: int
 
 
+class SubjectCreate(SubjectBase):
+    pass
+
+
 class SubjectUpdate(BaseModel):
-    """Subject update schema"""
     name: Optional[str] = None
     code: Optional[str] = None
     description: Optional[str] = None
@@ -232,57 +189,40 @@ class SubjectUpdate(BaseModel):
     is_active: Optional[bool] = None
 
 
-class SubjectResponse(BaseModel):
-    """Subject response schema"""
+class SubjectResponse(SubjectBase):
     id: int
-    name: str
-    code: str
-    description: Optional[str] = None
-    credit_hours: int
-    department_id: int
     created_by: int
     is_active: bool
     created_at: datetime
-    updated_at: datetime
     
     class Config:
         from_attributes = True
 
 
 class SubjectWithDetailsResponse(SubjectResponse):
-    """Subject response with additional details"""
-    creator: Optional[UserResponse] = None
-    department: Optional[DepartmentResponse] = None
+    department_name: Optional[str] = None
+    creator_name: Optional[str] = None
+    question_count: int = 0
     enrollment_count: int = 0
 
 
-# =====================================================
-# COMMON SCHEMAS
-# =====================================================
-
-class MessageResponse(BaseModel):
-    """Generic message response"""
-    message: str
-    success: bool = True
-
-
-class ErrorResponse(BaseModel):
-    """Error response schema"""
-    error: bool = True
-    message: str
-    status_code: int
-    details: Optional[dict] = None
+class UserListResponse(BaseModel):
+    """Response schema for user list with pagination"""
+    users: List[UserResponse]
+    total: int
+    page: int
+    per_page: int
+    total_pages: int
 
 
 class PaginationParams(BaseModel):
-    """Pagination parameters"""
     page: int = 1
     per_page: int = 20
     
     @validator('page')
     def validate_page(cls, v):
         if v < 1:
-            raise ValueError('Page must be >= 1')
+            raise ValueError('Page must be greater than 0')
         return v
     
     @validator('per_page')
@@ -292,5 +232,6 @@ class PaginationParams(BaseModel):
         return v
 
 
-# Update forward references
+# Forward reference resolution
+UserResponse.model_rebuild()
 TokenResponse.model_rebuild()
