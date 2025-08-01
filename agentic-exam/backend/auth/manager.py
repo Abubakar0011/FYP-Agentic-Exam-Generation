@@ -23,6 +23,9 @@ security = HTTPBearer()
 class AuthManager:
     """Authentication and authorization manager"""
     
+    # OAuth2 scheme for token authentication
+    oauth2_scheme = security
+    
     @staticmethod
     def verify_password(plain_password: str, hashed_password: str) -> bool:
         """Verify a password against its hash"""

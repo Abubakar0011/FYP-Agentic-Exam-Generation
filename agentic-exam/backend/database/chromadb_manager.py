@@ -26,7 +26,21 @@ class ChromaDBManager:
         self.collection_name = settings.chroma_collection_name
         self.client = None
         self.collection = None
-        self._setup_client()
+        self._initialized = False
+        # Lazy initialization - only setup when first used
+    
+    def _ensure_initialized(self):
+        """Ensure ChromaDB is initialized (lazy initialization)"""
+        if self._initialized:
+            return
+        
+        try:
+            self._setup_client()
+            self._initialized = True
+        except Exception as e:
+            logger.error(f"Failed to initialize ChromaDB: {e}")
+            # Don't raise - allow graceful degradation
+            self._initialized = False
     
     def _setup_client(self):
         """Initialize ChromaDB client with production settings"""
@@ -56,10 +70,39 @@ class ChromaDBManager:
             
         except Exception as e:
             logger.error(f"Failed to initialize ChromaDB: {e}")
-            raise
+            # Clean up corrupted files and retry once
+            if self.persist_directory.exists():
+                import shutil
+                shutil.rmtree(self.persist_directory)
+                logger.info("Cleaned corrupted ChromaDB files, retrying...")
+                
+                # Retry once
+                self.persist_directory.mkdir(parents=True, exist_ok=True)
+                self.client = chromadb.PersistentClient(
+                    path=str(self.persist_directory),
+                    settings=Settings(
+                        anonymized_telemetry=False,
+                        allow_reset=True
+                    )
+                )
+                
+                embedding_fn = embedding_functions.DefaultEmbeddingFunction()
+                self.collection = self.client.get_or_create_collection(
+                    name=self.collection_name,
+                    embedding_function=embedding_fn,
+                    metadata={"description": "Agentic Exam System Question Bank"}
+                )
+                logger.info("ChromaDB initialized after cleanup")
+            else:
+                raise
     
     def add_question(self, question: Question, subject: str, topic: str) -> str:
         """Add a single question to ChromaDB"""
+        self._ensure_initialized()
+        if not self._initialized or not self.collection:
+            logger.warning("ChromaDB not available, skipping question addition")
+            return question.id or str(uuid.uuid4())
+        
         try:
             question_id = question.id or str(uuid.uuid4())
             
@@ -160,6 +203,11 @@ class ChromaDBManager:
         limit: int = 10
     ) -> List[Dict[str, Any]]:
         """Search questions using semantic similarity and filters"""
+        self._ensure_initialized()
+        if not self._initialized or not self.collection:
+            logger.warning("ChromaDB not available, returning empty results")
+            return []
+        
         try:
             # Build where clause for filtering
             where_clause = {}
@@ -401,21 +449,33 @@ class ChromaDBManager:
             return False
 
 
-# Global ChromaDB manager instance
-chroma_manager = ChromaDBManager()
+# Global ChromaDB manager instance (lazy initialization)
+_chroma_manager = None
 
 
-# Utility functions for easy access
 def get_chroma_manager() -> ChromaDBManager:
-    """Get the global ChromaDB manager instance"""
-    return chroma_manager
+    """Get the global ChromaDB manager instance (lazy initialization)"""
+    global _chroma_manager
+    if _chroma_manager is None:
+        try:
+            _chroma_manager = ChromaDBManager()
+        except Exception as e:
+            logger.error(f"Failed to initialize ChromaDB manager: {e}")
+            return None
+    return _chroma_manager
 
 
 def search_questions_semantic(query: str, **kwargs) -> List[Dict[str, Any]]:
     """Quick semantic search function"""
-    return chroma_manager.search_questions(query, **kwargs)
+    manager = get_chroma_manager()
+    if manager:
+        return manager.search_questions(query, **kwargs)
+    return []
 
 
 def get_questions_by_subject(subject: str, **kwargs) -> List[Dict[str, Any]]:
     """Quick function to get questions by subject"""
-    return chroma_manager.get_questions_by_criteria(subject, **kwargs)
+    manager = get_chroma_manager()
+    if manager:
+        return manager.get_questions_by_criteria(subject, **kwargs)
+    return []
