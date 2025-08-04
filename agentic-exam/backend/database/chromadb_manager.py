@@ -305,6 +305,10 @@ class ChromaDBManager:
             logger.error(f"Failed to get question {question_id}: {e}")
             return None
     
+    def get_question(self, question_id: str) -> Optional[Dict[str, Any]]:
+        """Alias for get_question_by_id - for compatibility"""
+        return self.get_question_by_id(question_id)
+    
     def update_question(self, question_id: str, question: Question, subject: str, topic: str) -> bool:
         """Update an existing question"""
         try:

@@ -152,8 +152,15 @@ async def get_subject(
         if dept:
             department = DepartmentResponse.from_orm(dept)
     
-    # Get enrollment count (if available)
-    enrollment_count = 0  # TODO: Implement when enrollments are available
+    # Get enrollment count from exam sessions or user-subject relationships
+    try:
+        from ...database.models import ExamSession, Exam
+        # Count unique students who have taken exams in this subject
+        enrollment_count = db.query(ExamSession).join(Exam).filter(
+            Exam.subject_id == subject_id
+        ).distinct(ExamSession.student_id).count()
+    except Exception:
+        enrollment_count = 0  # Fallback if enrollment data not available
     
     # Create response
     subject_dict = SubjectResponse.from_orm(subject).dict()

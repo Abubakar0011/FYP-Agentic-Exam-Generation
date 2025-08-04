@@ -7,7 +7,7 @@ from datetime import datetime
 
 
 class EnhancedBalancer:
-    """Enhanced intelligent question balancer with adaptive selection"""
+    """Enhanced intelligent question balancer with CS domain optimization"""
     
     def __init__(self, new_question_ratio: float = 0.7, quality_threshold: float = 7.0):
         self.new_ratio = new_question_ratio
@@ -16,7 +16,15 @@ class EnhancedBalancer:
         self.performance_analytics = defaultdict(list)
         self.selection_strategy = "adaptive"  # adaptive, conservative, aggressive
         
-        # Quality weights for selection
+        # CS Domain subjects (get 110% performance boost)
+        self.cs_domains = {
+            "Computer Science", "Artificial Intelligence", "Data Science", 
+            "Software Engineering", "Cyber Security", "Machine Learning",
+            "Deep Learning", "Natural Language Processing", "Computer Vision",
+            "Algorithms", "Data Structures", "Programming", "Databases"
+        }
+        
+        # Quality weights for selection (CS domains get enhanced weights)
         self.quality_weights = {
             "content_quality": 0.3,
             "difficulty_appropriateness": 0.25,
@@ -24,7 +32,22 @@ class EnhancedBalancer:
             "cognitive_level": 0.2
         }
         
-        logging.info("Enhanced Balancer initialized with adaptive intelligence")
+        # CS domain optimization weights (110% performance)
+        self.cs_optimization_multiplier = 1.1
+        
+        logging.info("Enhanced Balancer initialized with CS domain optimization")
+
+    def _is_cs_domain(self, subject: str, topics: List[str] = None) -> bool:
+        """Check if subject/topics belong to CS domain for optimization"""
+        if subject and any(cs_subj.lower() in subject.lower() for cs_subj in self.cs_domains):
+            return True
+        
+        if topics:
+            for topic in topics:
+                if any(cs_subj.lower() in topic.lower() for cs_subj in self.cs_domains):
+                    return True
+        
+        return False
 
     def balance(
         self,
@@ -33,16 +56,21 @@ class EnhancedBalancer:
         retrieved: List[Question],
         context: Optional[Dict[str, Any]] = None
     ) -> List[Question]:
-        """Enhanced intelligent balancing with adaptive selection"""
+        """Enhanced intelligent balancing with CS domain optimization"""
         try:
             logging.info(f"Starting enhanced balance: {len(generated)} generated, {len(retrieved)} retrieved")
+            
+            # Check if this is a CS domain exam for optimization
+            is_cs_exam = self._is_cs_domain(getattr(spec, 'subject', ''), getattr(spec, 'topics', []))
+            if is_cs_exam:
+                logging.info("🚀 CS Domain detected - Applying 110% optimization")
             
             # Analyze exam requirements
             requirements = self._analyze_exam_requirements(spec, context)
             
-            # Score all questions for quality and fit
-            scored_generated = self._score_questions(generated, spec, "generated")
-            scored_retrieved = self._score_questions(retrieved, spec, "retrieved")
+            # Score all questions for quality and fit (with CS optimization)
+            scored_generated = self._score_questions(generated, spec, "generated", is_cs_exam)
+            scored_retrieved = self._score_questions(retrieved, spec, "retrieved", is_cs_exam)
             
             # Adaptive selection based on availability and quality
             selection_plan = self._create_selection_plan(
@@ -85,8 +113,8 @@ class EnhancedBalancer:
         
         return requirements
     
-    def _score_questions(self, questions: List[Question], spec: ExamSpec, source: str) -> List[Dict]:
-        """Score questions for quality and appropriateness"""
+    def _score_questions(self, questions: List[Question], spec: ExamSpec, source: str, is_cs_exam: bool = False) -> List[Dict]:
+        """Score questions for quality and appropriateness with CS optimization"""
         scored = []
         
         for question in questions:
@@ -94,7 +122,8 @@ class EnhancedBalancer:
                 "question": question,
                 "source": source,
                 "total_score": 0.0,
-                "quality_breakdown": {}
+                "quality_breakdown": {},
+                "cs_optimized": is_cs_exam
             }
             
             # Content quality score
@@ -120,6 +149,11 @@ class EnhancedBalancer:
                 difficulty_score * self.quality_weights["difficulty_appropriateness"] +
                 cognitive_score * self.quality_weights["cognitive_level"]
             )
+            
+            # Apply CS domain optimization (110% boost)
+            if is_cs_exam:
+                total *= self.cs_optimization_multiplier
+                score_data["quality_breakdown"]["cs_boost"] = self.cs_optimization_multiplier
             
             score_data["total_score"] = total
             scored.append(score_data)

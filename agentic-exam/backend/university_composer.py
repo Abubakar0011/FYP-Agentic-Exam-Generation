@@ -160,16 +160,39 @@ class UniversityExamComposer:
         
         story = []
         
-        # University Header
-        story.append(Paragraph(params.get('institution', 'University of Engineering and Technology'), 
+        # Enhanced University Header with Dynamic Institution
+        story.append(Paragraph(params.get('institution', 'University Name'), 
                               self.styles['UniversityHeader']))
-        story.append(Paragraph(params.get('department', 'Department of Computer Science'), 
+        story.append(Paragraph(params.get('department', 'Department Name'), 
                               self.styles['Department']))
-        story.append(Spacer(1, 12))
+        story.append(Spacer(1, 16))
+        
+        # Student Information Section (Enhanced Format)
+        student_data = [
+            ['Student Name:', '_' * 40, 'Roll Number:', '_' * 20],
+            ['Class:', '_' * 20, 'Section:', '_' * 20],
+            ['Date:', '_' * 20, 'Signature:', '_' * 20]
+        ]
+        
+        student_table = Table(student_data, colWidths=[1.2*inch, 2.2*inch, 1.2*inch, 1.6*inch])
+        student_table.setStyle(TableStyle([
+            ('FONTNAME', (0, 0), (-1, -1), 'Helvetica'),
+            ('FONTSIZE', (0, 0), (-1, -1), 11),
+            ('FONTNAME', (0, 0), (0, -1), 'Helvetica-Bold'),
+            ('FONTNAME', (2, 0), (2, -1), 'Helvetica-Bold'),
+            ('ALIGN', (0, 0), (-1, -1), 'LEFT'),
+            ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+            ('GRID', (0, 0), (-1, -1), 0.5, colors.black),
+            ('BACKGROUND', (0, 0), (0, -1), colors.lightgrey),
+            ('BACKGROUND', (2, 0), (2, -1), colors.lightgrey),
+        ]))
+        
+        story.append(student_table)
+        story.append(Spacer(1, 16))
         
         # Course Information Table
         course_data = [
-            ['Course Code:', params.get('course_code', 'CS-201'), 'Course Title:', params.get('course_title', 'Data Structures')],
+            ['Course Code:', params.get('course_code', 'COURSE-101'), 'Course Title:', params.get('course_title', 'Course Title')],
             ['Exam Type:', params.get('exam_type', 'Final Term'), 'Semester:', params.get('semester', 'Fall 2024')],
             ['Duration:', f"{params.get('duration', 180)} minutes", 'Total Marks:', f"{params.get('total_marks', 100)} marks"]
         ]

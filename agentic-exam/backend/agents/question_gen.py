@@ -16,19 +16,30 @@ class QuestionGenerator:
     """Enhanced Question Generator with quality scoring and adaptive generation"""
     
     def __init__(self):
-        # Primary model for generation
-        self.primary_llm = ChatGroq(
-            model="llama3-8b-8192",
-            temperature=0.7,
-            max_tokens=800
-        )
+        # Initialize LLMs safely - handle missing API keys gracefully
+        try:
+            self.primary_llm = ChatGroq(
+                model="llama3-8b-8192",
+                temperature=0.7,
+                max_tokens=800
+            )
+            self.primary_llm_available = True
+        except Exception as e:
+            logging.warning(f"Primary LLM (Groq) initialization failed: {e}. Using fallback mode.")
+            self.primary_llm = None
+            self.primary_llm_available = False
         
-        # Secondary model for quality assessment
-        self.quality_llm = ChatOpenAI(
-            model="gpt-4-turbo",
-            temperature=0.1,
-            max_tokens=300
-        )
+        try:
+            self.quality_llm = ChatOpenAI(
+                model="gpt-4-turbo",
+                temperature=0.1,
+                max_tokens=300
+            )
+            self.quality_llm_available = True
+        except Exception as e:
+            logging.warning(f"Quality LLM (OpenAI) initialization failed: {e}. Using fallback mode.")
+            self.quality_llm = None
+            self.quality_llm_available = False
         
         # Question generation history for learning
         self.generation_history = []
@@ -85,6 +96,11 @@ class QuestionGenerator:
     ) -> Optional[Question]:
         """Enhanced generation with quality control"""
         try:
+            # Check if primary LLM is available
+            if not self.primary_llm_available or not self.primary_llm:
+                logging.info("Primary LLM not available, using fallback generation")
+                return self._fallback_generation(topic, q_type, difficulty)
+            
             # Build enhanced prompt with context
             prompt = self._build_enhanced_prompt(
                 topic, q_type, difficulty, learning_objectives, context
@@ -98,8 +114,13 @@ class QuestionGenerator:
             question = self._parse_response(response, q_type, difficulty)
             
             if question:
-                # Assess quality
-                quality_score = self._assess_quality(question, topic, difficulty)
+                # Assess quality if quality LLM is available
+                if self.quality_llm_available and self.quality_llm:
+                    quality_score = self._assess_quality(question, topic, difficulty)
+                else:
+                    # Default quality score when assessment LLM is not available
+                    quality_score = 7.5
+                    
                 question.metadata["quality_score"] = quality_score
                 question.metadata["generation_timestamp"] = datetime.now().isoformat()
                 

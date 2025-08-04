@@ -1,3 +1,74 @@
-# Test databases
-test_*.db
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+temp/
+archive/
+workflow_checkpoints/
+*.log
 *.db
+test_results.json
+comprehensive_test_results.json
+
+# Test files (keep only comprehensive_system_test.py)
+*test*.py
+!comprehensive_system_test.py
+
+# Environment variables
+.env
+.env.local
+
+# Database
+*.sqlite
+
+# ChromaDB
+backend/data/chromadb/
+
+# Generated files
+backend/data/exams/*.pdf
+backend/data/exams/*.json
+
+# Node.js (for frontend)
+node_modules/
+.next/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependencies
+package-lock.json
+yarn.lock

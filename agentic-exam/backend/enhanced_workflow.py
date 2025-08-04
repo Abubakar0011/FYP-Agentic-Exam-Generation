@@ -176,16 +176,20 @@ class EnhancedWorkflowManager:
         })
     
     def run_composition_stage(self, state: AgentState) -> AgentState:
-        """Enhanced composition with templates and metadata"""
+        """Enhanced composition with configurable templates and metadata"""
         print("📄 Composition Stage: Creating professional exam...")
         
-        # Enhanced metadata
+        # Import settings for configurable metadata
+        from backend.core.settings import get_settings
+        settings = get_settings()
+        
+        # Dynamic metadata based on configuration
         metadata = {
-            "institution": getattr(state, 'institution', "Institution Name"),
+            "institution": getattr(state, 'institution', settings.institution_name),
             "department": getattr(state, 'department', "Department"),
             "course_code": getattr(state, 'course_code', "COURSE-101"),
             "exam_type": getattr(state, 'exam_type', "Midterm"),
-            "duration": getattr(state, 'duration', 120),
+            "duration": getattr(state, 'duration', settings.default_exam_duration),
             "total_marks": (
                 sum(q.marks for q in state.balanced_questions)
                 if state.balanced_questions else 100
@@ -193,8 +197,12 @@ class EnhancedWorkflowManager:
             "instructions": getattr(state, 'instructions', [
                 "Read all questions carefully before answering.",
                 "Answer all questions.",
-                "Time allowed: 2 hours"
-            ])
+                f"Time allowed: {getattr(state, 'duration', settings.default_exam_duration) // 60} hours"
+            ]),
+            "institution_code": settings.institution_code,
+            "institution_address": settings.institution_address,
+            "semester": getattr(state, 'semester', "Current Semester"),
+            "academic_year": getattr(state, 'academic_year', "2024-2025")
         }
         
         # Generate both formats

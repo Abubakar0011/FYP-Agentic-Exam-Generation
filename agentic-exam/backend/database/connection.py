@@ -178,7 +178,10 @@ class DatabaseInitializer:
     
     @staticmethod
     def seed_test_data():
-        """Seed database with test data for development"""
+        """Seed database with configurable test data"""
+        from backend.core.settings import get_settings
+        settings = get_settings()
+        
         with DatabaseManager.get_session() as session:
             try:
                 # Check if we already have data
@@ -187,53 +190,53 @@ class DatabaseInitializer:
                     logger.info("Database already has data, skipping seed")
                     return True
                 
-                # Create test institution
+                # Create configurable institution
                 institution = Institution(
-                    name="University of Peshawar",
-                    code="UOP",
-                    email="admin@uop.edu.pk",
-                    website="https://uop.edu.pk"
+                    name=settings.institution_name,
+                    code=settings.institution_code,
+                    email=f"admin@{settings.institution_code.lower()}.edu",
+                    website=settings.institution_website
                 )
                 session.add(institution)
                 session.flush()  # Get the ID
                 
-                # Create test departments
-                departments_data = [
-                    {"name": "Computer Science", "code": "CS", "description": "Department of Computer Science and Engineering"},
-                    {"name": "Information Technology", "code": "IT", "description": "Department of Information Technology"},
-                    {"name": "Software Engineering", "code": "SE", "description": "Department of Software Engineering"},
-                    {"name": "Data Science", "code": "DS", "description": "Department of Data Science and Analytics"},
-                    {"name": "Cybersecurity", "code": "CYB", "description": "Department of Cybersecurity"},
-                    {"name": "Mathematics", "code": "MATH", "description": "Department of Mathematics"},
-                ]
-                
+                # Create departments from settings
                 departments = []
-                for dept_data in departments_data:
+                for i, dept_name in enumerate(settings.priority_departments):
+                    # Generate department code from name
+                    code = ''.join([word[0].upper() for word in dept_name.split()])
+                    if len(code) > 5:
+                        code = code[:5]
+                    
                     dept = Department(
                         institution_id=institution.id,
-                        **dept_data
+                        name=dept_name,
+                        code=code,
+                        description=f"Department of {dept_name}",
+                        is_active=True
                     )
                     session.add(dept)
                     departments.append(dept)
                 
                 session.flush()  # Get department IDs
                 
-                # Create default admin user
+                # Create default admin user with configurable details
                 from passlib.hash import bcrypt
+                admin_email = f"admin@{settings.institution_code.lower()}.edu"
                 admin_user = User(
-                    email="admin@uop.edu.pk",
+                    email=admin_email,
                     password_hash=bcrypt.hash("admin123"),  # Change in production!
                     first_name="System",
-                    last_name="Administrator",
+                    last_name="Administrator", 
                     role=UserRole.ADMIN,
-                    employee_id="ADM001",
+                    employee_id=f"{settings.institution_code}001",
                     is_active=True,
                     email_verified=True
                 )
                 session.add(admin_user)
                 
                 session.commit()
-                logger.info("Test data seeded successfully")
+                logger.info(f"Test data seeded for {settings.institution_name}")
                 return True
                 
             except Exception as e:
