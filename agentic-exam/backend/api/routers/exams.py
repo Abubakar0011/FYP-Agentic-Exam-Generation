@@ -2,7 +2,7 @@
 Exam Router for Agentic Exam System
 Day 4: Exam Generation & Agentic Integration
 """
-from typing import List, Optional
+from typing import List, Optional, Dict, Any
 from datetime import datetime
 from pathlib import Path
 import uuid
@@ -60,14 +60,14 @@ auth_manager = AuthManager()
 # HELPER FUNCTIONS
 # =====================================================
 
-async def get_current_user(
+def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(
         auth_manager.oauth2_scheme
     ),
     db: Session = Depends(get_db)
 ) -> User:
     """Get current authenticated user"""
-    return await auth_manager.get_current_user(credentials.credentials, db)
+    return auth_manager.get_current_user(credentials, db)
 
 
 def validate_exam_access(exam: Exam, user: User, action: str = "view"):
@@ -996,4 +996,262 @@ async def exam_health_check():
             "enhanced_workflow_available": ENHANCED_WORKFLOW_AVAILABLE,
             "chromadb_available": CHROMADB_AVAILABLE
         }
+    }
+
+
+# =====================================================
+# DAY 7: SCHEDULING & PUBLISHING ENDPOINTS
+# =====================================================
+
+@router.post("/{exam_id}/publish")
+async def publish_exam(
+    exam_id: str,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    """Publish an exam to make it available to students"""
+    # Verify user permissions
+    if current_user.role not in ["admin", "teacher"]:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only admins and teachers can publish exams"
+        )
+
+    exam = db.query(Exam).filter(Exam.id == exam_id).first()
+    if not exam:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Exam not found"
+        )
+
+    # Check if teacher owns the exam (unless admin)
+    if current_user.role == "teacher" and exam.created_by != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You can only publish your own exams"
+        )
+
+    # Validate exam has required content
+    if not exam.title or not exam.subject_id:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Exam must have title and subject before publishing"
+        )
+
+    exam.is_published = True
+    exam.updated_at = datetime.utcnow()
+    db.commit()
+
+    return {
+        "success": True,
+        "message": "Exam published successfully",
+        "exam_id": exam_id,
+        "published_at": exam.updated_at.isoformat()
+    }
+
+
+@router.post("/{exam_id}/unpublish")
+async def unpublish_exam(
+    exam_id: str,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    """Unpublish an exam to hide it from students"""
+    # Verify user permissions
+    if current_user.role not in ["admin", "teacher"]:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only admins and teachers can unpublish exams"
+        )
+
+    exam = db.query(Exam).filter(Exam.id == exam_id).first()
+    if not exam:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Exam not found"
+        )
+
+    # Check if teacher owns the exam (unless admin)
+    if current_user.role == "teacher" and exam.created_by != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You can only unpublish your own exams"
+        )
+
+    # Check if students have already taken the exam
+    sessions = db.query(ExamSession).filter(
+        ExamSession.exam_id == exam_id
+    ).first()
+    
+    if sessions:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Cannot unpublish exam - students have already taken it"
+        )
+
+    exam.is_published = False
+    exam.updated_at = datetime.utcnow()
+    db.commit()
+
+    return {
+        "success": True,
+        "message": "Exam unpublished successfully",
+        "exam_id": exam_id
+    }
+
+
+@router.put("/{exam_id}/schedule")
+async def schedule_exam(
+    exam_id: str,
+    schedule_data: Dict[str, Any],
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    """Schedule or reschedule an exam with start and end times"""
+    # Verify user permissions
+    if current_user.role not in ["admin", "teacher"]:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only admins and teachers can schedule exams"
+        )
+
+    exam = db.query(Exam).filter(Exam.id == exam_id).first()
+    if not exam:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Exam not found"
+        )
+
+    # Check if teacher owns the exam (unless admin)
+    if current_user.role == "teacher" and exam.created_by != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You can only schedule your own exams"
+        )
+
+    # Parse and validate schedule data
+    scheduled_start = schedule_data.get("scheduled_start")
+    scheduled_end = schedule_data.get("scheduled_end")
+    
+    if scheduled_start:
+        try:
+            scheduled_start = datetime.fromisoformat(
+                scheduled_start.replace('Z', '+00:00')
+            )
+        except ValueError:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Invalid scheduled_start format. Use ISO format."
+            )
+    
+    if scheduled_end:
+        try:
+            scheduled_end = datetime.fromisoformat(
+                scheduled_end.replace('Z', '+00:00')
+            )
+        except ValueError:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Invalid scheduled_end format. Use ISO format."
+            )
+
+    # Validate schedule logic
+    if scheduled_start and scheduled_end:
+        if scheduled_start >= scheduled_end:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Start time must be before end time"
+            )
+
+    # Check if exam is already in progress
+    if exam.is_published:
+        active_sessions = db.query(ExamSession).filter(
+            ExamSession.exam_id == exam_id,
+            ExamSession.status == "in_progress"
+        ).first()
+        
+        if active_sessions:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Cannot reschedule exam - students are taking it"
+            )
+
+    # Update schedule
+    exam.scheduled_start = scheduled_start
+    exam.scheduled_end = scheduled_end
+    exam.updated_at = datetime.utcnow()
+    db.commit()
+
+    return {
+        "success": True,
+        "message": "Exam scheduled successfully",
+        "exam_id": exam_id,
+        "scheduled_start": (
+            scheduled_start.isoformat() if scheduled_start else None
+        ),
+        "scheduled_end": (
+            scheduled_end.isoformat() if scheduled_end else None
+        )
+    }
+
+
+@router.put("/{exam_id}/status")
+async def update_exam_status(
+    exam_id: str,
+    status_data: Dict[str, Any],
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    """Update exam active/inactive status"""
+    # Verify user permissions
+    if current_user.role not in ["admin", "teacher"]:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only admins and teachers can update exam status"
+        )
+
+    exam = db.query(Exam).filter(Exam.id == exam_id).first()
+    if not exam:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Exam not found"
+        )
+
+    # Check if teacher owns the exam (unless admin)
+    if current_user.role == "teacher" and exam.created_by != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You can only update status of your own exams"
+        )
+
+    is_active = status_data.get("is_active")
+    if is_active is None:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="is_active field is required"
+        )
+
+    # If deactivating, check for active sessions
+    if not is_active and exam.is_active:
+        active_sessions = db.query(ExamSession).filter(
+            ExamSession.exam_id == exam_id,
+            ExamSession.status == "in_progress"
+        ).first()
+        
+        if active_sessions:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Cannot deactivate exam - students are taking it"
+            )
+
+    exam.is_active = is_active
+    exam.updated_at = datetime.utcnow()
+    db.commit()
+
+    return {
+        "success": True,
+        "message": f"Exam {'activated' if is_active else 'deactivated'}"
+                   + " successfully",
+        "exam_id": exam_id,
+        "is_active": is_active
     }

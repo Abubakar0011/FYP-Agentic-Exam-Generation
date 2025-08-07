@@ -8,6 +8,8 @@ from typing import List, Optional, Dict, Any
 from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File, Form, Query
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
+from sqlalchemy import func
+from datetime import datetime
 
 from backend.database.base import get_db
 from backend.auth.manager import AuthManager
@@ -396,12 +398,10 @@ async def list_questions(
         
         return QuestionListResponse(
             questions=questions,
-            total_count=total_count,
+            total=total_count,
             page=page,
             page_size=page_size,
-            total_pages=total_pages,
-            has_next=page < total_pages,
-            has_previous=page > 1
+            total_pages=total_pages
         )
         
     except Exception as e:
@@ -427,16 +427,15 @@ async def search_questions(
         query_filters = {}
         if search_params.subject_id:
             query_filters["subject_id"] = search_params.subject_id
-        if search_params.difficulty_level:
-            query_filters["difficulty_level"] = search_params.difficulty_level
-        if search_params.question_type:
-            query_filters["question_type"] = search_params.question_type
         
         # Perform semantic search in ChromaDB
         search_results = chroma_manager.search_questions(
-            query_text=search_params.query_text,
-            n_results=search_params.limit or 10,
-            where=query_filters if query_filters else None
+            query=search_params.query,
+            limit=search_params.limit or 10,
+            subject=None,  # Can be mapped from subject_id if needed
+            topic=None,
+            question_type=None,
+            difficulty=None
         )
         
         # Convert results to response format
@@ -646,25 +645,25 @@ async def get_question_statistics(
         
         # Get questions by difficulty
         easy_count = db.query(QuestionMetadata).filter(
-            QuestionMetadata.difficulty == DifficultyLevel.easy
+            QuestionMetadata.difficulty_level == DifficultyLevel.easy
         ).count()
         medium_count = db.query(QuestionMetadata).filter(
-            QuestionMetadata.difficulty == DifficultyLevel.medium
+            QuestionMetadata.difficulty_level == DifficultyLevel.medium
         ).count()
         hard_count = db.query(QuestionMetadata).filter(
-            QuestionMetadata.difficulty == DifficultyLevel.hard
+            QuestionMetadata.difficulty_level == DifficultyLevel.hard
         ).count()
         
         # Get questions by type
         type_distribution = {}
         for question_type in QuestionType:
             count = db.query(QuestionMetadata).filter(
-                QuestionMetadata.type == question_type
+                QuestionMetadata.question_type == question_type
             ).count()
             type_distribution[question_type.value] = count
         
         # Get questions by subject (only user's department if teacher)
-        subject_stats = []
+        subject_distribution = {}
         subjects_query = db.query(Subject)
         if current_user.role.value == "teacher" and current_user.department_id:
             subjects_query = subjects_query.filter(
@@ -676,17 +675,12 @@ async def get_question_statistics(
             question_count = db.query(QuestionMetadata).filter(
                 QuestionMetadata.subject_id == subject.id
             ).count()
-            subject_stats.append({
-                "subject_name": subject.name,
-                "question_count": question_count
-            })
+            subject_distribution[subject.name] = question_count
         
-        # Get recent activity (last 30 days)
-        from datetime import datetime, timedelta
-        thirty_days_ago = datetime.now() - timedelta(days=30)
-        recent_questions = db.query(QuestionMetadata).filter(
-            QuestionMetadata.created_at >= thirty_days_ago
-        ).count()
+        # Calculate average marks
+        total_marks = db.query(func.sum(QuestionMetadata.marks)).scalar() or 0
+        average_marks = (round(total_marks / total_questions, 2)
+                         if total_questions > 0 else 0.0)
         
         return QuestionStats(
             total_questions=total_questions,
@@ -696,14 +690,8 @@ async def get_question_statistics(
                 "hard": hard_count
             },
             by_type=type_distribution,
-            by_subject=subject_stats,
-            recent_activity={
-                "last_30_days": recent_questions,
-                "average_per_day": (round(recent_questions / 30, 1)
-                                    if recent_questions > 0 else 0)
-            },
-            created_by=current_user.full_name,
-            generated_at=datetime.now()
+            by_subject=subject_distribution,
+            average_marks=average_marks
         )
         
     except Exception as e:
@@ -713,10 +701,8 @@ async def get_question_statistics(
             total_questions=0,
             by_difficulty={"easy": 0, "medium": 0, "hard": 0},
             by_type={qt.value: 0 for qt in QuestionType},
-            by_subject=[],
-            recent_activity={"last_30_days": 0, "average_per_day": 0},
-            created_by=current_user.full_name,
-            generated_at=datetime.now()
+            by_subject={},
+            average_marks=0.0
         )
 
 

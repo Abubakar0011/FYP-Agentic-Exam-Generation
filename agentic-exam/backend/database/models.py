@@ -222,6 +222,9 @@ class Exam(Base):
     is_active = Column(Boolean, default=True)
     scheduled_start = Column(DateTime)
     scheduled_end = Column(DateTime)
+    # Day 8: Results management fields
+    results_released = Column(Boolean, default=False, index=True)
+    results_release_date = Column(DateTime)
     created_at = Column(DateTime, default=func.now())
     updated_at = Column(DateTime, default=func.now(), onupdate=func.now())
     
